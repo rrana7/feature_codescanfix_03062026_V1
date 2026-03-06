@@ -1,0 +1,38 @@
+[
+    {
+        "title": "Nodes JSON File (For Dev)",
+        "value": "nodesjson",
+        "etlType": true,
+        "rulesType": false
+    },
+    {
+        "title": "JSON File",
+        "value": "json",
+        "etlType": true,
+        "rulesType": true
+    },
+    {
+        "title": "YAML File",
+        "value": "yaml",
+        "etlType": true,
+        "rulesType": false
+    },
+    {
+        "title": "Python (PySpark) Code",
+        "value": "pyspark",
+        "etlType": true,
+        "rulesType": false
+    },
+    {
+        "title": "JavaScript (Node.js) Code",
+        "value": "javascript",
+        "etlType": false,
+        "rulesType": true
+    },
+    {
+        "title": "BPMN",
+        "value": "bpmn",
+        "etlType": false,
+        "rulesType": true
+    }
+]

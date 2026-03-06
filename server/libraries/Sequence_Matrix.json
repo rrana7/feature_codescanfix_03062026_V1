@@ -1,0 +1,235 @@
+[{
+    "event": "CECash",
+    "group": 130,
+    "seq": 0,
+    "override": true
+},
+{
+    "event": "CEClaims",
+    "group": 120,
+    "seq": 0,
+    "override": true
+},
+{
+    "event": "CEReceivableLoanLevel",
+    "group": 100,
+    "seq": 0,
+    "override": true
+},
+{
+    "event": "CleanActivityBalancesEndofPeriod",
+    "group": 0,
+    "seq": 0,
+    "override": false
+},
+{
+    "event": "ConsolidationDeconsolidation",
+    "group": 40,
+    "seq": 1,
+    "override": false
+},
+{
+    "event": "ESF",
+    "group": 0,
+    "seq": 0,
+    "override": false
+},
+{
+    "event": "HedgeAdjustmentandRecast",
+    "group": 0,
+    "seq": 0,
+    "override": false
+},
+{
+    "event": "HedgeLoanCBAAdjustmentandAmortizationRecast",
+    "group": 16,
+    "seq": 1,
+    "override": false
+},
+{
+    "event": "HedgeLoanCBAEstablishment",
+    "group": 50,
+    "seq": 2,
+    "override": false
+},
+{
+    "event": "InitializeState",
+    "group": 0,
+    "seq": 0,
+    "override": false
+},
+{
+    "event": "LoanBestExecutionChanged",
+    "group": 20,
+    "seq": 7,
+    "override": false
+},
+{
+    "event": "LoanDataCorrectionPEP",
+    "group": 50,
+    "seq": 6,
+    "override": false
+},
+{
+    "event": "LoanDataCorrectionPOP",
+    "group": 15,
+    "seq": 0,
+    "override": true
+},
+{
+    "event": "LoanLiquidation",
+    "group": 30,
+    "seq": 0,
+    "override": true
+},
+{
+    "event": "LoanModified",
+    "group": 30,
+    "seq": 0,
+    "override": true
+},
+{
+    "event": "LoanOtherWorkoutReported",
+    "group": 45,
+    "seq": 0,
+    "override": true
+},
+{
+    "event": "LoanPaidOff",
+    "group": 30,
+    "seq": 0,
+    "override": true
+},
+{
+    "event": "LoanPartofESFStripSecuritization",
+    "group": 20,
+    "seq": 5,
+    "override": false
+},
+{
+    "event": "LoanPaymentActivityReported",
+    "group": 30,
+    "seq": 0,
+    "override": true
+},
+{
+    "event": "LoanPEPAllowanceandChargeOff",
+    "group": 75,
+    "seq": 0,
+    "override": false
+},
+{
+    "event": "LoanPEPFAS91ProcessAM",
+    "group": 50,
+    "seq": 2,
+    "override": false
+},
+{
+    "event": "LoanPEPFASSetupAM",
+    "group": 0,
+    "seq": 0,
+    "override": false
+},
+{
+    "event": "LoanPEPOther",
+    "group": 50,
+    "seq": 5,
+    "override": false
+},
+{
+    "event": "LoanPEPValuation",
+    "group": 50,
+    "seq": 7,
+    "override": false
+},
+{
+    "event": "LoanPEPAccruals",
+    "group": 50,
+    "seq": 1,
+    "override": false
+},
+{
+    "event": "LoanPEPTaxesandInsuranceAccruals",
+    "group": 50,
+    "seq": 4,
+    "override": false
+},
+{
+    "event": "LoanPostPurchaseAdjustmentApplied",
+    "group": 30,
+    "seq": 0,
+    "override": true
+},
+{
+    "event": "LoanReadd",
+    "group": 30,
+    "seq": 0,
+    "override": true
+},
+{
+    "event": "LoanReclassified",
+    "group": 30,
+    "seq": 0,
+    "override": true
+},
+{
+    "event": "LoanRepurchasedbyLender",
+    "group": 30,
+    "seq": 0,
+    "override": true
+},
+{
+    "event": "LoanSaleCashProceeds",
+    "group": 25,
+    "seq": 1,
+    "override": false
+},
+{
+    "event": "LoanSecuritizedfromPortfolio",
+    "group": 20,
+    "seq": 9,
+    "override": false
+},
+{
+    "event": "LoanServicingAdjustmentApplied",
+    "group": 30,
+    "seq": 0,
+    "override": true
+},
+{
+    "event": "LTSCLoanAcquired",
+    "group": 30,
+    "seq": 0,
+    "override": true
+},
+{
+    "event": "LTSCLoanGuaranteed",
+    "group": 20,
+    "seq": 1,
+    "override": false
+},
+{
+    "event": "MSRAcquired",
+    "group": 20,
+    "seq": 8,
+    "override": false
+},
+{
+    "event": "PaymentExceptionProcessing",
+    "group": 30,
+    "seq": 0,
+    "override": true
+},
+{
+    "event": "SWAPLoanAcquired",
+    "group": 20,
+    "seq": 2,
+    "override": false
+},
+{
+    "event": "WholeLoanAcquired",
+    "group": 20,
+    "seq": 3,
+    "override": false
+}
+]

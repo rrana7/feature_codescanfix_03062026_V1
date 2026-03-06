@@ -1,0 +1,56 @@
+{
+  "batchID": "include-test",
+  "outputPath": "output-files",
+  "s3Path": "s3://kpmg-low-code/demos/include-test",
+  "outputRowLimit": 1000,
+  "payload":[
+  {
+    "dataframe": "input_sample_data",
+    "nodeId": "dndnode_1",
+    "nodeType": "input-database",
+    "databaseType": "glue",
+    "databaseName": "kpmg-low-code",
+    "databaseTable": "sample_data",
+    "queryText": "select * from sample_data"
+  },
+  {
+    "dataframe": "invoke_child",
+    "nodeId": "dndnode_2",
+    "nodeType": "dataflow",
+    "dataFlowName": "Child - Test Include w Pyspark",
+    "s3BucketName": "kpmg-low-code",
+    "childNodes": [
+      {
+        "dataframe": "input_10k_csv",
+        "nodeId": "dndnode_1",
+        "nodeType": "input-file",
+        "fileSource": "s3",
+        "filePath": "s3://kpmg-low-code/volume-testing/jason_mocked_data/csvs/df_10k.csv",
+        "fileType": "csv",
+        "fileHasHeaders": "yes",
+        "parentFlow": "Child - Test Include w Pyspark"
+      },
+      {
+        "dataframe": "query_input_data",
+        "nodeId": "dndnode_2",
+        "nodeType": "sql-query",
+        "queryText": "select * from input_10k_csv where strings = 'cherry'",
+        "parentFlow": "Child - Test Include w Pyspark"
+      },
+      {
+        "dataframe": "merge_parent_child",
+        "nodeId": "dndnode_3",
+        "nodeType": "sql-query",
+        "queryText": "select * from input_10k_csv a FULL OUTER JOIN input_sample_data b on a.integers = b.scenario_id",
+        "parentFlow": "Child - Test Include w Pyspark"
+      }
+    ]
+  },
+  {
+    "dataframe": "count_child_df_cols",
+    "nodeId": "dndnode_3",
+    "nodeType": "sql-query",
+    "queryText": "select count(*) from query_input_data"
+  }
+]
+}

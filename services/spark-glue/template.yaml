@@ -1,0 +1,76 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Parameters:
+  S3BucketName:
+    Type: String
+    Description: Name of the S3 bucket for storing data
+Resources:
+  GlueJobRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: glue.amazonaws.com
+          Action: sts:AssumeRole
+      ManagedPolicyArns:
+      - arn:aws:iam::aws:policy/service-role/AWSGlueServiceRole
+      Policies:
+      - PolicyName: S3Access
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action:
+            - s3:GetObject
+            - s3:PutObject
+            - s3:ListBucket
+            - s3:DeleteObject
+            Resource:
+            - Fn::Sub: arn:aws:s3:::${S3BucketName}/*
+            - Fn::Sub: arn:aws:s3:::${S3BucketName}
+            - Fn::Sub: arn:aws:s3:::kpmg-low-code/*
+            - Fn::Sub: arn:aws:s3:::kpmg-low-code
+            - Fn::Sub: arn:aws:s3:::kpmg-low-code-data/*
+            - Fn::Sub: arn:aws:s3:::kpmg-low-code-data
+  SparkSQLJob:
+    Type: AWS::Glue::Job
+    Properties:
+      Command:
+        Name: glueetl
+        PythonVersion: '3'
+        ScriptLocation:
+          Fn::Sub: s3://${S3BucketName}/spark-sql/glue/spark_sql_job.py
+      DefaultArguments:
+        --enable-continuous-cloudwatch-log: 'true'
+        --enable-glue-datacatalog: 'true'
+        --enable-metrics: 'true'
+        --enable-spark-ui: 'true'
+        --enable-job-insights: 'true'
+        --enable-auto-scaling: 'true'
+        --enable-worker-pool: 'true'
+        --worker-pool-size: '10'
+        --idle-timeout: '1800'
+        --extra-py-files:
+          Fn::Sub: s3://${S3BucketName}/spark-sql/glue/spark.zip
+        --conf: spark.driver.memory=5g --conf spark.executor.memory=5g --conf spark.dynamicAllocation.enabled=true
+          --conf spark.shuffle.service.enabled=true --conf spark.serializer=org.apache.spark.serializer.KryoSerializer
+          --conf spark.sql.adaptive.enabled=true --conf spark.sql.adaptive.coalescePartitions.enabled=true --conf spark.driver.maxResultSize=0
+        --custom_function_s3_path: 's3://kpmg-low-code-data/services/custom_functions'
+        --db_output_path: 's3://kpmg-low-code-data/glue/kpmg-low-code'
+        --inline_function_s3_path: 's3://kpmg-low-code-data/services/inline_functions'
+        --workgroup: 'klc'
+        "--additional-python-modules": "openpyxl"
+      ExecutionProperty:
+        MaxConcurrentRuns: 5
+      GlueVersion: '4.0'
+      MaxRetries: 0
+      Name: spark-sql-processor
+      NumberOfWorkers: 2
+      WorkerType: G.2X
+      Role:
+        Fn::GetAtt:
+        - GlueJobRole
+        - Arn

@@ -1,0 +1,26 @@
+[
+    {
+        "title": "CSV",
+        "value": "csv"
+    },
+    {
+        "title": "Delimited",
+        "value": "delimited"
+    },
+    {
+        "title": "JSON",
+        "value": "json"
+    },
+    {
+        "title": "Parquet",
+        "value": "parquet"
+    },
+    {
+        "title": "XML",
+        "value": "xml"
+    },
+    {
+        "title": "Excel (.xlsx)",
+        "value": "xlsx"
+    }
+]

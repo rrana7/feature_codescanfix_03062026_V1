@@ -1,0 +1,27 @@
+[
+    {
+        "title": "Entity",
+        "key": "entity"
+    },
+    {
+        "title": "Attribute",
+        "key": "attribute"
+    },
+    {
+        "title": "Data Type",
+        "key": "dataType"
+    },
+    {
+        "title": "Data Length",
+        "key": "dataLength"
+    },
+    {
+        "title": "Data Precision",
+        "key": "dataPrecision"
+    },
+    {
+        "title": "Actions",
+        "key": "actions",
+        "sortable": false
+    }
+]

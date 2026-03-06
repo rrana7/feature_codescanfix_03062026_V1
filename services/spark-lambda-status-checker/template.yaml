@@ -1,0 +1,99 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Parameters:
+  S3BucketName:
+    Type: String
+    Description: Name of the S3 bucket for storing data
+
+Resources:
+  LambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: S3Access
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:PutObject
+                  - s3:DeleteObject
+                  - s3:ListBucket
+                  - s3:GetBucketLocation
+                  - s3:ListMultipartUploadParts
+                  - s3:ListBucketMultipartUploads
+                  - s3:AbortMultipartUpload
+                  - s3:CreateBucket
+                  - s3:PutObjectTagging
+                  - glue:GetTable
+                  - glue:GetTables
+                  - glue:GetDatabase
+                  - glue:GetDatabases
+                  - glue:GetPartitions
+                  - glue:GetUserDefinedFunctions
+                  - glue:CreateTable
+                  - glue:UpdateTable
+                  - glue:DeleteTable
+                  - glue:BatchDeleteTable
+                  - glue:BatchCreatePartition
+                  - glue:BatchDeletePartition
+                  - glue:BatchGetPartition
+                  - glue:BatchUpdatePartition
+                  - glue:CreateDatabase
+                  - glue:UpdateDatabase
+                  - glue:DeleteDatabase
+                  - glue:GetSchemaVersion
+                  - glue:GetCatalog
+                  - glue:GetCatalogs
+                  - glue:CreatePartition
+                  - glue:DeletePartition
+                  - glue:UpdatePartition
+                  - glue:GetPartition
+                  - glue:StartColumnStatisticsTaskRun
+                  - glue:GetColumnStatisticsTaskRun
+                  - glue:GetColumnStatisticsTaskRuns
+                  - glue:GetCatalogImportStatus
+                  - glue:StartJobRun
+                  - glue:GetJobRun
+                  - glue:BatchStopJobRun
+                Resource: 
+                  - "*"
+                  - arn:aws:s3:::kpmg-low-code/*
+                  - arn:aws:s3:::kpmg-low-code
+                  - arn:aws:s3:::kpmg-low-code-data/*
+                  - arn:aws:s3:::kpmg-low-code-data
+                  - arn:aws:glue:us-east-1:345594590874:catalog
+                  - arn:aws:glue:us-east-1:345594590874:database/kpmg-low-code
+                  - arn:aws:glue:us-east-1:345594590874:table/kpmg-low-code/
+  StatusCheckerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: lambda-spark-StatusCheckerFunction
+      CodeUri: src/lambda
+      Handler: status_checker.lambda_handler
+      Runtime: python3.13
+      Timeout: 300
+      MemorySize: 512
+      Role: !GetAtt LambdaRole.Arn
+      Environment:
+        Variables:
+          S3_BUCKET: !Ref S3BucketName
+          GLUE_JOB_NAME: 'spark-sql-processor'
+
+Outputs:
+  StatusCheckerFunction:
+    Description: "Status Checker Lambda Function ARN"
+    Value: !GetAtt StatusCheckerFunction.Arn
+
+

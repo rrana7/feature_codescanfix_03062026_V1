@@ -1,0 +1,174 @@
+[
+      {
+        "title": "How to Create a Project",
+        "description": "Projects in KLC 2.0 acts as a repository of related Data Flows. KLC 2.0 supports two different types of projects:\n\n<ul class='ml-6'><li><strong>Business Rules</strong> process of performing various conditional statements on one or more datasets utilizing readable decision tables.</li><li><strong>Extract, Transfer and Load (ETL)</strong> consists of reading in one or more datasets, performing data manipulation functions and then saving the transformed dataset.</li></ul>",
+        "steps": [
+          {
+            "description": "Click on the + icon in the navbar as shown in the image.",
+            "image": "/navbar-icon.png",
+            "imageLgtTheme": "/navbar-icon_light.png"
+          },
+          {
+            "description": "Fill details in the modal that opened and click submit.",
+            "image": "/project-modal.png",
+            "imageLgtTheme": "/project-modal_light.png"
+          },
+          {
+            "description": "You will see the newly created project details below the icon.",
+            "image": "/new-project-details.png",
+            "imageLgtTheme": "/new-project-details_light.png"
+          }
+        ]
+      },
+      {
+        "title": "How to Create a Dataflow",
+        "description": "<strong>Data Flows</strong> provide an interactive and visual experience of the data journey. Data Flow consists of many connected Data Flow Nodes. To create a new flow: ",
+        "steps": [
+          {
+            "description": "Click on the + icon to create a new dataflow, fill details and submit.",
+            "images": ["/create_flow_icon.png", "/new-data-flow-modal.png"],
+            "imagesLgtTheme": ["/create_flow_icon_light.png", "/new-data-flow-modal_light.png"]
+          },
+          {
+            "description": "With your dataflow created, you can begin editing by selecting nodes from the panel on the right, dragging them to the canvas, and connecting them to form logical relationships. Each node serves a distinct function, such as data input or processing.",
+            "image": "/edit-flow.png",
+            "imageLgtTheme": "/edit-flow_light.png"
+          },
+          {
+            "description": "Customize your dataflow by configuring each node's properties to fit your process requirements. This includes setting node names, descriptions, and specific parameters like file paths or query texts. Ensure your nodes are connected in a proper sequence to reflect your dataflow logic and validate nodes regularly to identify setup errors and confirm that all settings meet the required conditions.",
+            "image": "/configure-nodes.png",
+            "imageLgtTheme": "/configure-nodes-light.png"
+          }
+        ]
+      },
+      {
+        "title": "List of Nodes",
+        "steps": [
+        {
+          "icon": "mdi-file-upload-outline",
+          "name": "File Input Node",
+          "description": "Facilitates the input of file data into the process. Properties include file type, delimiter, and headers. \n\n<ul class='ml-6'><li>File Input Node is used to read in data from Local Disk, AWS S3, or Azure Data Lake Storage (ADLS) Gen2</li><li>Provide Node Name, Description and File Type</li><li>CSV, Delimited, JSON, Parquet, and XML are all supported file types</li><li>For Local Disk:<ul class='ml-6'><li>Select Local Disk as File Source</li><li>Use the Upload File box that appears to upload your desired data</li></ul></li><li>For AWS S3:<ul class='ml-6'><li>Select S3 Bucket as File Type</li><li>Provide AWS S3 Access Key and Secret Key</li><li>Provide S3 Bucket Name and S3 File Path, e.g., S3 Bucket Name = 'kpmg-low-code-data', S3 File Path = 'demo/Sample/apples.csv'</li></ul></li><li>For Azure ADLS:<ul class='ml-6'><li>Select Azure ADLS Container as File Type</li><li>Azure Credentials are optional (Managed Identity is used by default)</li><li>Provide ADLS Container Name and ADLS File Path, e.g., ADLS Container Name = 'kpmg-low-code-data', ADLS File Path = 'demo/Sample/apples.csv'</li></ul></li></ul>"
+        },
+        {
+          "icon": "mdi-file-download-outline",
+          "name": "File Output Node",
+          "description": "The File Output Node seamlessly writes data to your Local Disk, AWS S3 bucket, or Azure ADLS container. You can choose from several supported file types, such as CSV, Delimited, JSON, Parquet, and XML. \n\n<ul class='ml-6'><li>Supported Targets: Output data to your Local Disk, AWS S3 bucket, or Azure ADLS container.</li><li>Provide Node Name and Description</li><li>Specify Data Source: Data Flow Node containing the data you want to write out.</li><li>Provide File Type (CSV, Delimited, JSON, Parquet, XML)</li><li>For Local Disk:<ul class='ml-6'><li>Select Local Disk as your file target</li><li>Provide File Name</li></ul></li><li>For AWS S3:<ul class='ml-6'><li>Select S3 Bucket as the file type</li><li>Provide AWS S3 Access Key and Secret Key</li><li>Provide S3 Bucket Name and S3 File Prefix, e.g., 'kpmg-low-code-data', 'demo/Sample/'</li></ul></li><li>For Azure ADLS:<ul class='ml-6'><li>Select Azure ADLS Container as the file type</li><li>Azure Credentials are optional (Managed Identity is used by default)</li><li>Provide ADLS Container Name and ADLS File Prefix, e.g., 'kpmg-low-code-data', 'demo/Sample/'</li></ul></li></ul>"
+        },
+        {
+          "icon": "mdi-database-arrow-right-outline",
+          "name": "Database Input Node",
+          "description": "Allows querying and retrieving data from databases using SQL. \n\n<ul class='ml-6'><li>Provide Node Name and Description</li><li>Select Connection Type: AWS Glue, Azure Synapse, Azure Fabric Lakehouse, PostgreSQL, AWS Redshift, SQLite</li><li>Query Text: Input the SQL query to fetch your data, e.g., <code>SELECT * FROM apples_table WHERE apples_type = 'Granny Smith'</code></li><li>Detailed instructions on connecting to each service can be found in the appendix</li></ul>"
+        },
+        {
+          "icon": "mdi-database-arrow-left-outline",
+          "name": "Database Output Node",
+          "description": "Creates and updates SQL tables efficiently. \n\n<ul class='ml-6'><li>Provide Node Name and Description</li><li>Specify Data Source: Data Flow Node containing the data to expose</li><li>Select Connection Type: AWS Glue, Azure Synapse, Azure Fabric Lakehouse, PostgreSQL, AWS Redshift, SQLite</li><li>Insert or update data with options for truncating and client-specific setups</li><li>Refer to the appendix for connection instructions</li></ul>"
+        },
+        {
+          "icon": "mdi-database-search",
+          "name": "SQL Query Node",
+          "description": "SQL Query Node is used to manipulate data in a flow by running a SQL query on existing data.\n\n<ul class='ml-6'><li>Provide Node Name and Description</li><li>Provide Query Text: This is the SQL Query that will manipulate the data from the incoming Data Flow Node connected</li><li>User can define an inline function which can be used as part of SQL query (PySpark Engine only)</li><li>Inline functions are native to KLC 2.0 and will require the development team to add functions to the cloud storage location (AWS S3: s3://kpmg-low-code-data/services/inline_functions/ or Azure ADLS: abfss://kpmg-low-code-data@{storage-account}.dfs.core.windows.net/services/inline_functions/)</li></ul>"
+        },
+        {
+          "icon": "mdi-alert-octagon-outline",
+          "name": "Pre Condition Node",
+          "description": "Precondition Node acts as a conditional gateway that controls whether a flow should continue executing based on specific criteria.\n\n<ul class='ml-6'><li>Provide Node Name, Description, Source Name, Attribute Name, Operator (Is, Is Not, Is More Than, etc.) and Expression</li><li>Take inputs from previous nodes</li><li>Evaluate a specified condition or expression</li><li>If condition is TRUE: allows flow to continue</li><li>If condition is FALSE: stops execution at that point</li></ul>\n\nThis node is only available for Business Rules projects."
+        },
+        {
+          "icon": "mdi-group",
+          "name": "Process Node",
+          "description": "Process Node is a container that groups related decision tables together in your data flow. It serves as an organizational wrapper that helps structure business logic.\n\n<ul class='ml-6'><li>Provide Node Name and Description</li><li>Provide visual organization in the flow diagram</li><li>Act as a subprocess that can contain multiple decision-making steps</li><li>Help break down complex business rules into manageable sections</li></ul>\n\nThis node is only available for Business Rules projects."
+        },
+        {
+          "icon": "mdi-table",
+          "name": "Decision Table Node",
+          "description": "Decision Table Node is used to specify conditions and desired actions using if-else statements. \n\n<ul class='ml-6'><li>Provide Node Name and Description</li><li>Specify Data Source: The Data Flow Node to manipulate</li><li>Decision Table Setup<ul class='ml-6'><li>Rule Group: Collection of guiding rules</li><li>Conditions: Parameters to check against</li><li>Rules: Instructions on actions</li><li>Action: Tool for setting/modifying attribute values</li></ul></li></ul>"
+        },
+        {
+          "icon": "mdi-calculator-variant",
+          "name": "Data Transform Node",
+          "description": "Offers multiple data manipulation tools for optimal transformations. \n\n<ul class='ml-6'><li>Provide Node Name and Description</li><li>Specify Data Source: Data Flow Node for transformation</li><li>Set Column Mapping<ul class='ml-6'><li>Select columns to persist</li><li>Perform type casting</li><li>Update schema (Data Length and Precision)</li><li>Rename columns from Original Names</li></ul></li></ul>"
+        },
+        {
+          "icon": "mdi-set-merge",
+          "name": "Data Merge Node",
+          "description": "Performs JOIN operations on two data frames within a Data Flow. \n\n<ul class='ml-6'><li>Provide Node Name and Description</li><li>Choose Join Type<ul class='ml-6'><li>Inner Join: Records with matching Join Key</li><li>Left Join: All records from Left, matched from Right</li><li>Right Join: All records from Right, matched from Left</li><li>Outer Join: All records merged, filling mismatches with nulls</li></ul></li></ul>"
+        },
+        {
+          "icon": "mdi-filter-outline",
+          "name": "Data Filter Node",
+          "description": "Data Filter Node is used to filter a data frame based on a specific attribute of that data frame.\n\n<ul class='ml-6'><li>Provide Node Name and Description</li><li>Provide Source Name<ul class='ml-6'><li>Data Flow Node containing the data you want to filter</li></ul></li><li>Provide Attribute Name<ul class='ml-6'><li>Attribute name is the column to filter on the data you want to filter</li></ul></li><li>Provide Operator and Expression<ul class='ml-6'><li>Operator and Expression act as the filter condition</li><li>i.e., Attribute Name = 'apple_type'</li><li>Operator = 'is'</li><li>Expression = 'Granny Smith'</li></ul></li></ul>"
+        },
+        {
+          "icon": "mdi-delete-variant",
+          "name": "Data Purge Node",
+          "description": "Data Purge Node is used to remove a data frame from memory.\n\n<ul class='ml-6'><li>Provide Node Name and Description</li><li>Provide Target Node: Target Node is the Data Flow Node that will be removed from memory at this point in the Data Flow</li><li>Target Node must exist prior to executing Data Purge Node</li></ul>"
+        },
+        {
+          "icon": "mdi-content-duplicate",
+          "name": "File Replicate Node",
+          "description": "Copies files within AWS S3 buckets or Azure ADLS containers effectively. \n\n<ul class='ml-6'><li>For AWS S3:<ul class='ml-6'><li>Provide AWS S3 Access Key and Secret Key</li><li>Specify Source Details: S3 Bucket Name and S3 File Path, e.g., 'kpmg-low-code-data', 'demo/Sample/apples.csv'</li><li>Specify Target Details: S3 Bucket Name and S3 File Path, e.g., 'kpmg-low-code-data', 'demo/Sample/oranges.csv'</li></ul></li><li>For Azure ADLS:<ul class='ml-6'><li>Azure Credentials are optional (Managed Identity is used by default)</li><li>Specify Source Details: ADLS Container Name and ADLS File Path, e.g., 'kpmg-low-code-data', 'demo/Sample/apples.csv'</li><li>Specify Target Details: ADLS Container Name and ADLS File Path, e.g., 'kpmg-low-code-data', 'demo/Sample/oranges.csv'</li></ul></li></ul>"
+        },
+        {
+          "icon": "mdi-arrow-decision",
+          "name": "Invoke Service Node",
+          "description": "Runs Child Data Flows, Custom Functions, or connects to API Endpoints efficiently. \n\n<ul class='ml-6'><li>Provide Node Name and Description</li><li>Select Service Type<ul class='ml-6'><li>Data Flow: Manage Child flows; specify Data Flow Name, S3 Bucket/ADLS Container, and File Path</li><li>Custom Function: Create/Select functions to run PySpark code</li><li>API Endpoint: Provide Endpoint, select Request Type (GET, POST, PUT, DELETE), and include Request Body</li></ul></li></ul>"
+        }
+        ]
+      },
+      {
+        "title": "Dataflow Actions",
+        "steps": [
+          {
+            "icon": "mdi-play-circle-outline",
+            "name": "Run Flow Button",
+            "description": "Initiates the execution of the current dataflow, processing data according to defined steps and logic. Use this to execute workflows and see results in real-time."
+          },
+          {
+            "icon": "mdi-content-save-outline",
+            "name": "Save Flow Button",
+            "description": "Saves your current dataflow configurations and logic to prevent data loss and to maintain progress. Essential for capturing changes made during modeling sessions."
+          },
+          {
+            "icon": "mdi-content-duplicate",
+            "name": "Duplicate Flow Button",
+            "description": "Copies your existing dataflow, allowing you to create variants or backups. Useful for experimenting with changes without affecting the primary flow."
+          },
+          {
+            "icon": "mdi-upload-outline",
+            "name": "Import File Button",
+            "description": "Opens a dialog for importing files necessary for dataflow modeling. Users must select a file type from the dropdown menu and upload the corresponding file using the file input. Supported file formats include JSON, YAML, and Talend Item files."
+          },
+          {
+            "icon": "mdi-xml",
+            "name": "Generate Output Button",
+            "description": "Opens a dialog that allows selection of output types such as YAML, JSON, PySpark, JavaScript, Nodes JSON, and BPMN. Users must choose the desired type for the generated output."
+          },
+          {
+            "icon": "mdi-robot-outline",
+            "name": "Generative AI Button",
+            "description": "KLC 2.0 is equipped with powerful GenAl tools and capabilities.\n\n<ul class='ml-6'><li>AI Assistant Chatbot: Provides insights and suggestions into a KLC 2.0 project, accessible via the Data Flow Model Toolbox.</li><li>Generate Flow Documentation: Creates a PDF document with a project description and detailed analysis of each node and its functions.</li><li>Description Box on Node Properties: Generates relevant descriptions of a node and its connections.</li><li>Query Text in SQL Query Node: Triages and corrects SQL query errors, improves code readability, and follows best practices with the help of GenAl.</li></ul>"
+          },
+          {
+            "icon": "mdi-table-cog",
+            "name": "Manage Data Model Button",
+            "description": "Opens a dialog for managing the attributes within a data model. Users can add, edit, or delete attributes, providing flexibility in defining the structure of entities and their properties."
+          },
+          {
+            "icon": "mdi-variable",
+            "name": "Manage Environment Variables Button",
+            "description": "Helps manage environment variables specific to your dataflow, ensuring configurations align with operational contexts. Used to tailor execution settings."
+          },
+          {
+            "icon": "mdi-cog",
+            "name": "Manage Settings Button",
+            "description": "Opens a dialog for configuring settings specific to the current dataflow. Users can configure settings that affect execution and display, such as Flow Type and Execution Engine."
+          },
+          {
+            "icon": "mdi-lock-outline",
+            "name": "Lock/Unlock Dataflow Button",
+            "description": "Locks or unlocks the dataflow, controlling who can edit or execute it. Maintains security and collaboration within team environments."
+          }
+        ]
+      }
+    ]

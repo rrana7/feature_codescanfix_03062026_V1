@@ -1,0 +1,14 @@
+[
+    {
+        "title": "Data Flow",
+        "value": "dataflow"
+    },
+    {
+        "title": "Custom Function",
+        "value": "function"
+    },
+    {
+        "title": "API Endpoint",
+        "value": "api"
+    }
+]

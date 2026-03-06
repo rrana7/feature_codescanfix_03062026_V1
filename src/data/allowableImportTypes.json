@@ -1,0 +1,38 @@
+[
+    {
+        "title": "JSON File",
+        "value": "json",
+        "etlType": true,
+        "rulesType": true
+    },
+    {
+        "title": "Legacy KLC Project JSON File",
+        "value": "legacy-klc",
+        "etlType": false,
+        "rulesType": true
+    },
+    {
+        "title": "YAML File",
+        "value": "yaml",
+        "etlType": true,
+        "rulesType": false
+    },
+    {
+        "title": "Talend XML (.item) File",
+        "value": "talend",
+        "etlType": true,
+        "rulesType": false
+    },
+    {
+        "title": "PySpark (.py) File",
+        "value": "pyspark",
+        "etlType": true,
+        "rulesType": false
+    },
+    {
+        "title": "Alteryx Workflow (.yxmd, .yxmc, .yxwz) File",
+        "value": "alteryx",
+        "etlType": true,
+        "rulesType": false
+    }
+]

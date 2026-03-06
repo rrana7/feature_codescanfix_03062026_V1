@@ -1,0 +1,51 @@
+name: Azure CI/CD-Dev
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE_TAG: latest
+      IMAGE_NAME: kpmg-low-code
+      ACR_NAME: acruseaiamtdv2
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Make scripts executable
+        run: chmod +x build-app-azure.sh dockerize-app-azure.sh
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 build-essential
+
+      - name: Cache npm
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Run build script
+        run: ./build-app-azure.sh
+
+      - name: Dockerize and push to ACR
+        run: ./dockerize-app-azure.sh
+        env:
+          IMAGE_TAG: ${{ env.IMAGE_TAG }}
+          IMAGE_NAME: ${{ env.IMAGE_NAME }}
+          ACR_NAME: ${{ env.ACR_NAME }}
+          ACR_PASSWORD: ${{ secrets.ACR_PASSWORD }}

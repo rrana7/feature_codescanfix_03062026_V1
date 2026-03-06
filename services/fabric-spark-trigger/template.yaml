@@ -1,0 +1,44 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+# Note: This is Azure Functions template (using SAM-like syntax for consistency)
+# Deploy using Azure Functions Core Tools or Azure Portal
+
+Parameters:
+  FabricWorkspaceId:
+    Type: String
+    Description: Fabric workspace ID
+  FabricNotebookId:
+    Type: String
+    Description: Fabric notebook item ID
+
+Resources:
+  FunctionAppRole:
+    Type: Comment
+    Properties:
+      Description: Azure Function App with Managed Identity
+      Permissions:
+        - Fabric.ReadWrite.All
+        - Storage.ReadWrite
+
+  TriggerFunction:
+    Type: Comment
+    Properties:
+      FunctionName: fabric-TriggerFunction
+      Runtime: python-3.11
+      CodeUri: src/function
+      Handler: function_app.main
+      Timeout: 300
+      MemorySize: 512
+      Environment:
+        Variables:
+          FABRIC_WORKSPACE_ID: !Ref FabricWorkspaceId
+          FABRIC_NOTEBOOK_ID: !Ref FabricNotebookId
+          AZURE_TENANT_ID: ${AZURE_TENANT_ID}
+          AZURE_CLIENT_ID: ${AZURE_CLIENT_ID}
+          AZURE_CLIENT_SECRET: ${AZURE_CLIENT_SECRET}
+
+Outputs:
+  TriggerFunctionUrl:
+    Description: Trigger Function HTTP Endpoint
+    Value: https://{function-app-name}.azurewebsites.net/api/TriggerFunction

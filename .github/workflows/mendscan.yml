@@ -1,0 +1,42 @@
+name: Mend Scan
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  mend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Mend/WhiteSource SCA scan
+        shell: pwsh
+        run: |
+          try {
+            Write-Host "Downloading Unified Agent JAR..."
+            Invoke-WebRequest -Uri 'https://github.com/whitesource/unified-agent-distribution/releases/latest/download/wss-unified-agent.jar' -OutFile "$env:GITHUB_WORKSPACE/wss-unified-agent.jar"
+
+            Write-Host "Running WhiteSource Unified Agent..."
+            java -jar "$env:GITHUB_WORKSPACE/wss-unified-agent.jar" -c "$env:GITHUB_WORKSPACE/wss-unified-agent.config" -product "KTech" -project "$env:PROJECT_NAME" -userKey "$env:MEND_SCAN_TOKEN" -d "$env:GITHUB_WORKSPACE"
+
+            Write-Host "Mend scan completed successfully."
+          }
+          catch {
+            Write-Host "Error scanning: $($_.Exception.Message)"
+            exit 1
+          }
+        env:
+          MEND_SCAN_TOKEN: ${{ secrets.MEND_SCAN_TOKEN }}
+          PROJECT_NAME: blaze-modeling-platform

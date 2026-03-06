@@ -1,0 +1,54 @@
+[
+    {
+        "name": "Is",
+        "value": "is"
+    },
+    {
+        "name": "Is Not",
+        "value": "is not"
+    },
+    {
+        "name": "Is More Than",
+        "value": "is more than"
+    },
+    {
+        "name": "Is Less Than",
+        "value": "is less than"
+    },
+    {
+        "name": "Is Less Than Equal To",
+        "value": "is less than equal to"
+    },
+    {
+        "name": "Is More Than Equal To",
+        "value": "is more than equal to"
+    },
+    {
+        "name": "Is In",
+        "value": "is in"
+    },
+    {
+        "name": "Is Not In",
+        "value": "is not in"
+    },
+    {
+        "name": "Is Found In",
+        "value": "is found in"
+    },
+    {
+        "name": "Is Not Found In",
+        "value": "is not found in"
+    },
+    {
+        "name": "Contains",
+        "value": "contains"
+    },
+    {
+        "name": "Does Not Contain",
+        "value": "does not contain"
+    },
+    {
+        "name": "Expression",
+        "value": "expression"
+    }
+]

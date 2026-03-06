@@ -1,0 +1,37 @@
+[
+    {
+        "title": "AlaSQL",
+        "value": "alasql",
+        "level": "node",
+        "etlType": true,
+        "rulesType": false
+    },
+    {
+        "title": "PySpark (Lambda)",
+        "value": "pyspark-lambda",
+        "level": "flow",
+        "etlType": true,
+        "rulesType": false
+    },
+    {
+        "title": "PySpark (Glue)",
+        "value": "pyspark-glue",
+        "level": "flow",
+        "etlType": true,
+        "rulesType": false
+    },
+    {
+        "title": "SQLite",
+        "value": "sqlite",
+        "level": "node",
+        "etlType": true,
+        "rulesType": false
+    },
+    {
+        "title": "JavaScript",
+        "value": "javascript",
+        "level": "node",
+        "etlType": false,
+        "rulesType": true
+    }
+]

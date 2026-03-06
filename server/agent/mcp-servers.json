@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "fetch": {
+      "transport": "http",
+      "url": "http://${MCP_SERVICE_HOST}:3001/mcp"
+    },
+    "sec-edgar": {
+      "transport": "http",
+      "url": "http://${MCP_SERVICE_HOST}:3002/mcp"
+    }
+  }
+}

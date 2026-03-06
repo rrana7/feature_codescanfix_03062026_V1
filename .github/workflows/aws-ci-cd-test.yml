@@ -1,0 +1,154 @@
+name: AWS CI/CD-test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: us-east-1
+      IMAGE_TAG: latest
+      IMAGE_NAME: kpmg-cicdlow-code
+      ECR_ACCOUNT: 345594590874
+      ECR_REPO: kpmg-low-code
+      CLUSTER_NAME: kpmg-cicdtest-cluster
+      SERVICE_NAME: kpmg-cicdtest-task-service
+      TASK_DEF_NAME: kpmg-low-code-task
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Make scripts executable
+        run: chmod +x build-app-aws.sh dockerize-app-aws.sh
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 build-essential
+
+      - name: Cache npm
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Run build script
+        run: ./build-app-aws.sh
+
+      - name: Login to AWS ECR
+        run: aws ecr get-login-password --region ${{ env.AWS_REGION }} | docker login --username AWS --password-stdin ${{ env.ECR_ACCOUNT }}.dkr.ecr.${{ env.AWS_REGION }}.amazonaws.com
+
+      - name: Dockerize and push to ECR
+        run: ./dockerize-app-aws.sh
+
+      - name: Get latest task definition
+        id: task-def
+        run: |
+          LATEST_TASK_DEF=$(aws ecs describe-task-definition \
+            --task-definition ${{ env.TASK_DEF_NAME }} \
+            --region ${{ env.AWS_REGION }} \
+            --query 'taskDefinition.taskDefinitionArn' \
+            --output text)
+          echo "task_def_arn=$LATEST_TASK_DEF" >> $GITHUB_OUTPUT
+
+
+      - name: List all ECS services in cluster
+        run: |
+          echo "Listing all ECS services in cluster: ${{ env.CLUSTER_NAME }}..."
+          aws ecs list-services \
+            --cluster ${{ env.CLUSTER_NAME }} \
+            --region ${{ env.AWS_REGION }}
+        shell: /usr/bin/bash -e {0}
+
+      - name: "Step 1.0: Scale down service to 0 tasks"
+        run: |
+          echo "Scaling down service to 0 desired tasks..."
+          aws ecs update-service \
+            --cluster ${{ env.CLUSTER_NAME }} \
+            --service ${{ env.SERVICE_NAME }} \
+            --desired-count 0 \
+            --region ${{ env.AWS_REGION }}
+
+      - name: "Step 1.1: Wait for running tasks to stop"
+        run: |
+          echo "Waiting for all running tasks to stop..."
+          aws ecs wait services-stable \
+            --cluster ${{ env.CLUSTER_NAME }} \
+            --services ${{ env.SERVICE_NAME }} \
+            --region ${{ env.AWS_REGION }}
+          
+          echo "All tasks have been stopped."
+
+      - name: "Step 1.2: Cross-check: Ensure no running tasks remain"
+        run: |
+          echo "Verifying that there are no running tasks for the service..."
+          RUNNING_TASKS=$(aws ecs list-tasks \
+            --cluster ${{ env.CLUSTER_NAME }} \
+            --service-name ${{ env.SERVICE_NAME }} \
+            --desired-status RUNNING \
+            --region ${{ env.AWS_REGION }} \
+            --output text)
+          if [ -n "$RUNNING_TASKS" ]; then
+            echo "Error: Some tasks are still running: $RUNNING_TASKS"
+            exit 1
+          else
+            echo "Success: No running tasks found."
+          fi
+
+      - name: "Step 2: Update service with force new deployment and scale to 1"
+        run: |
+          echo "Enabling force new deployment with latest task definition..."
+          aws ecs update-service \
+            --cluster ${{ env.CLUSTER_NAME }} \
+            --service ${{ env.SERVICE_NAME }} \
+            --task-definition ${{ steps.task-def.outputs.task_def_arn }} \
+            --force-new-deployment \
+            --desired-count 1 \
+            --region ${{ env.AWS_REGION }}
+
+      - name: Wait for service deployment
+        run: |
+          aws ecs wait services-stable \
+            --cluster ${{ env.CLUSTER_NAME }} \
+            --services ${{ env.SERVICE_NAME }} \
+            --region ${{ env.AWS_REGION }}
+
+      - name: Verify deployment
+        run: |
+          SERVICE_INFO=$(aws ecs describe-services \
+            --cluster ${{ env.CLUSTER_NAME }} \
+            --services ${{ env.SERVICE_NAME }} \
+            --region ${{ env.AWS_REGION }} \
+            --query 'services[0]')
+          
+          RUNNING_COUNT=$(echo $SERVICE_INFO | jq '.runningCount')
+          DESIRED_COUNT=$(echo $SERVICE_INFO | jq '.desiredCount')
+          DEPLOYMENT_STATUS=$(echo $SERVICE_INFO | jq -r '.deployments[0].status')
+          
+          echo "Service Status:"
+          echo "Running Tasks: $RUNNING_COUNT / $DESIRED_COUNT"
+          echo "Deployment Status: $DEPLOYMENT_STATUS"
+          
+          if [ "$RUNNING_COUNT" != "$DESIRED_COUNT" ]; then
+            echo "Warning: Not all tasks are running yet"
+            exit 1
+          fi

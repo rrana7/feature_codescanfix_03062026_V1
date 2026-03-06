@@ -1,0 +1,261 @@
+{
+    "simpleProperties": {
+        "name": "Customer Data Query",
+        "alias": "customer_query",
+        "description": "Retrieves customer information from the database including contact details and purchase history",
+        "dataBackbone": "customers",
+        "fileType": "csv",
+        "fileDelimiter": ",",
+        "fileHasHeaders": "yes",
+        "fileSource": "s3",
+        "s3Credentials": "aws-prod-credentials",
+        "s3BucketName": "my-data-bucket",
+        "s3FilePath": "input/customers/customers.csv",
+        "fileName": "customers.csv",
+        "fileRowLimit": "10000",
+        "documentTableIndex": "0",
+        "fileTarget": "s3",
+        "joinType": "inner",
+        "leftInput": "customers",
+        "rightInput": "orders",
+        "joinKey": "customer_id",
+        "operator": "is more than",
+        "expression": "100",
+        "queryText": "SELECT * FROM customers WHERE status = 'active'",
+        "client": "pg",
+        "connection": "prod-postgres",
+        "credentials": "aws-glue-credentials",
+        "database": "sales_db",
+        "table": "customers",
+        "targetTable": "customer_summary",
+        "truncate": false,
+        "targetNode": "input_customers",
+        "serviceType": "dataflow",
+        "dataFlowName": "Process_Customer_Data",
+        "dataFlowS3BucketName": "dataflow-bucket",
+        "dataFlowS3FilePath": "flows/customer_processing.json",
+        "functionType": "python",
+        "functionName": "validateCustomerData",
+        "endpoint": "https://api.example.com/customers",
+        "requestType": "post",
+        "requestBody": "{\"customer_id\": \"${customer_id}\"}",
+        "contentType": "application/json",
+        "responsePath": "$.data.customers",
+        "sourceS3BucketName": "source-bucket",
+        "sourceS3FilePath": "data/input.csv",
+        "targetS3BucketName": "target-bucket",
+        "targetS3FilePath": "data/output.csv",
+        "partitionKey": "transaction_date",
+        "excelSheetName": "Customer Data",
+        "processId": "customer_validation"
+    },
+    "complexProperties": {
+        "sourceName": {
+            "description": "Reference to a source node in the data flow",
+            "example": {
+                "id": "dndnode_1",
+                "name": "Customer Input",
+                "alias": "customer_input"
+            }
+        },
+        "attribute": {
+            "description": "Reference to a column/attribute from the data model",
+            "example": {
+                "name": "customer_age",
+                "dataType": "numeric",
+                "source": "customers"
+            }
+        },
+        "columnMapping": {
+            "description": "Array of column transformations mapping source columns to target columns with optional expressions. Valid dataTypes: 'string', 'numeric', 'boolean', 'date'. For numeric with precision (e.g., decimal(18,2)), set dataType='numeric', dataLength='18', dataPrecision='2'.",
+            "example": [
+                {
+                    "source": "first_name",
+                    "target": "customer_first_name",
+                    "transform": null,
+                    "dataType": "string",
+                    "dataLength": "",
+                    "dataPrecision": "",
+                    "include": true,
+                    "existing": false
+                },
+                {
+                    "source": "birth_date",
+                    "target": "age",
+                    "transform": "YEAR(CURRENT_DATE) - YEAR([birth_date])",
+                    "dataType": "numeric",
+                    "dataLength": "",
+                    "dataPrecision": "",
+                    "include": true,
+                    "existing": false
+                },
+                {
+                    "source": "email",
+                    "target": "email_domain",
+                    "transform": "SUBSTRING([email], POSITION('@' IN [email]) + 1)",
+                    "dataType": "string",
+                    "dataLength": "",
+                    "dataPrecision": "",
+                    "include": true,
+                    "existing": false
+                },
+                {
+                    "source": "order_amount",
+                    "target": "total_amount",
+                    "transform": "CAST(REPLACE([order_amount], ',', '') AS NUMERIC)",
+                    "dataType": "numeric",
+                    "dataLength": "18",
+                    "dataPrecision": "2",
+                    "include": true,
+                    "existing": false
+                },
+                {
+                    "source": "is_active",
+                    "target": "active_flag",
+                    "transform": null,
+                    "dataType": "boolean",
+                    "dataLength": "",
+                    "dataPrecision": "",
+                    "include": true,
+                    "existing": true
+                }
+            ]
+        },
+        "dataModelAttributes": {
+            "description": "Array of attributes/columns available in the current data model context",
+            "example": [
+                {
+                    "name": "customer_id",
+                    "dataType": "numeric",
+                    "source": "customers"
+                },
+                {
+                    "name": "customer_name",
+                    "dataType": "string",
+                    "source": "customers"
+                },
+                {
+                    "name": "order_date",
+                    "dataType": "date",
+                    "source": "orders"
+                },
+                {
+                    "name": "order_amount",
+                    "dataType": "numeric",
+                    "source": "orders"
+                }
+            ]
+        },
+        "decisionTable": {
+            "description": "Decision table configuration with conditions and actions for rules-based processing",
+            "example": {
+                "conditions": [
+                    {
+                        "attribute": "customer_age",
+                        "dataType": "numeric"
+                    },
+                    {
+                        "attribute": "credit_score",
+                        "dataType": "numeric"
+                    }
+                ],
+                "actions": [
+                    {
+                        "attribute": "risk_category",
+                        "dataType": "string"
+                    },
+                    {
+                        "attribute": "approval_required",
+                        "dataType": "boolean"
+                    }
+                ],
+                "rules": [
+                    {
+                        "conditions": [
+                            {
+                                "operator": "is more than",
+                                "value": "65"
+                            },
+                            {
+                                "operator": "is less than",
+                                "value": "650"
+                            }
+                        ],
+                        "actions": [
+                            {
+                                "operator": "set",
+                                "value": "HIGH"
+                            },
+                            {
+                                "operator": "set",
+                                "value": "true"
+                            }
+                        ]
+                    },
+                    {
+                        "conditions": [
+                            {
+                                "operator": "is less than equal to",
+                                "value": "65"
+                            },
+                            {
+                                "operator": "is more than equal to",
+                                "value": "700"
+                            }
+                        ],
+                        "actions": [
+                            {
+                                "operator": "set",
+                                "value": "LOW"
+                            },
+                            {
+                                "operator": "set",
+                                "value": "false"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "fileData": {
+            "description": "Object containing uploaded file data for local file input nodes",
+            "example": {
+                "headers": ["customer_id", "name", "email", "age"],
+                "rows": [
+                    ["1", "John Doe", "john@example.com", "35"],
+                    ["2", "Jane Smith", "jane@example.com", "28"]
+                ]
+            }
+        }
+    },
+    "nodeStructureExample": {
+        "description": "Complete structure of a valid data flow node",
+        "example": {
+            "id": "dndnode_3",
+            "type": "sql-query",
+            "position": {
+                "x": 250,
+                "y": 150
+            },
+            "data": {
+                "props": {
+                    "name": "Filter Active Customers",
+                    "alias": "active_customers",
+                    "description": "Filters the customer dataset to only include active customers with recent activity",
+                    "queryText": "SELECT * FROM customers WHERE status = 'active' AND last_order_date > CURRENT_DATE - INTERVAL '90 days'",
+                    "validated": true
+                }
+            }
+        }
+    },
+    "edgeStructureExample": {
+        "description": "Structure of connections between nodes in a data flow",
+        "example": {
+            "id": "edge_1_3",
+            "source": "dndnode_1",
+            "target": "dndnode_3",
+            "sourceHandle": null,
+            "targetHandle": null
+        }
+    }
+}

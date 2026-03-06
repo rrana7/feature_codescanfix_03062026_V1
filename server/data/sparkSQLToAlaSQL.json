@@ -1,0 +1,78 @@
+[
+    {
+        "source": "ADD_MONTHS\\s*\\(\\s*([^\\s]+|null)\\s*,\\s*(\\d+|\\w+)\\s*\\)",
+        "target": "ADD_MONTHS($1,$2)"
+    },
+    {
+        "source": "\\bDOUBLE\\b",
+        "target": "NUMERIC"
+    },
+    {
+        "source": "\\bBIGINT\\b",
+        "target": "INTEGER"
+    },
+    {
+        "source": "\\bTIMESTAMP\\b",
+        "target": "DATETIME"
+    },
+    {
+        "source": "CAST\\s*\\(\\s*null\\s*AS\\s*(\\w+(?:\\([^)]*\\))?)\\s*\\)(?!\\s+AS)",
+        "target": "null"
+    },
+    {
+        "source": "CAST\\s*\\(\\s*null\\s*AS\\s*(\\w+(?:\\([^)]*\\))?)\\s*\\)\\s+AS\\s+(\\w+)",
+        "target": "null AS $2"
+    },
+    {
+        "source": "CAST\\s*\\(\\s*(\\w+)\\s*AS\\s*(\\w+(?:\\([^)]*\\))?)\\s*\\)(?!\\s+AS)",
+        "target": "(CASE WHEN $1 IS null THEN null ELSE CAST($1 AS $2) END) AS $1"
+    },
+    {
+        "source": "CAST\\s*\\(\\s*(\\w+)\\s*AS\\s*(\\w+(?:\\([^)]*\\))?)\\s*\\)\\s+AS\\s+(\\w+)",
+        "target": "(CASE WHEN $1 IS null THEN null ELSE CAST($1 AS $2) END) AS $3"
+    },
+    {
+        "source": "CAST\\s*\\(\\s*([^\\s]+)\\s*AS\\s*DATE\\s*\\)",
+        "target": "date_format($1, 'YYYY/MM/DD')"
+    },
+    {
+        "source": "CAST\\s*\\(\\s*([^\\s]+)\\s*AS\\s*DECIMAL\\s*\\(\\s*(\\d+)\\s*,\\s*(\\d+)\\s*\\)\\s*\\)",
+        "target": "decimal_format($1, $2, $3)"
+    },
+    {
+        "source": "CAST\\s*\\(\\s*([^\\s]+)\\s*AS\\s*DECIMAL\\s*\\)",
+        "target": "decimal_format($1)"
+    },
+    {
+        "source": "CAST\\s*\\(\\s*([^\\s])\\s*AS\\s*STRING\\s*\\)\\s+AS\\s+(\\w+)",
+        "target": "CAST($1 AS VARCHAR) AS $2"
+    },
+    {
+        "source": "ADD_MONTHS\\s*\\(\\s*([^\\s]+|null)\\s*,\\s*(\\d+|\\w+)\\s*\\)",
+        "target": "DATE_ADD($1, $2, 'month')"
+    },
+    {
+        "source": "LAST_DAY\\s*\\(\\s*(\\w+|null)\\s*\\)",
+        "target": "EOMONTH($1)"
+    },
+    {
+        "source": "INITCAP\\s*\\(\\s*(\\w+|null)\\s*\\)",
+        "target": "CONCAT(UPPER(SUBSTRING($1, 1, 1)), LOWER(SUBSTRING($1, 2)))"
+    },
+    {
+        "source": "NVL\\s*\\(\\s*(\\w+|null)\\s*,\\s*(\\w+|null|'[^']*'|\\d+)\\s*\\)",
+        "target": "COALESCE($1, $2)"
+    },
+    {
+        "source": "FULL\\s+OUTER\\s+JOIN",
+        "target": "OUTER JOIN"
+    },
+    {
+        "source": "\\bINT\\b(?!EGER)",
+        "target": "INTEGER"
+    },
+    {
+        "source": "CURRENT_TIMESTAMP\\s*\\(\\s*\\)",
+        "target": "CURRENT_TIMESTAMP"
+    }
+]

@@ -1,0 +1,17 @@
+{
+    "input-file": "Input File Node",
+    "output-file": "Output File Node",
+    "agent": "Agent Node",
+    "input-database": "Input Database Node",
+    "output-database": "Output Database Node",
+    "data-transform": "Data Transform Node",
+    "data-merge": "Data Merge Node",
+    "sql-query": "SQL Query Node",
+    "decision-table": "Decision Table Node",
+    "data-filter": "Data Filter Node",
+    "data-purge": "Data Purge Node",
+    "pre-condition": "Pre Condition Node",
+    "process": "Process",
+    "sql-union": "Data Union Node",
+    "decision-point": "Decision Point Node"
+}

@@ -1,0 +1,26 @@
+[
+    {
+        "title": "Username",
+        "key": "username"
+    },
+    {
+        "title": "Email",
+        "key": "email"
+    },
+    {
+        "title": "Active",
+        "key": "isActive"
+    },
+    {
+        "title": "Project Creator",
+        "key": "isProjectCreator"
+    },
+    {
+        "title": "Role",
+        "key": "roleId"
+    },
+    {
+        "title": "Delete",
+        "key": "delete"
+    }
+]

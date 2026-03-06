@@ -1,0 +1,13 @@
+version = 0.1
+[default]
+[default.deploy]
+[default.deploy.parameters]
+stack_name = "spark-lambda"
+region = "us-east-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "S3BucketName=\"kpmg-low-code/spark-sql\""
+image_repositories = []
+resolve_s3 = true
+s3_prefix = "spark-lambda"
+

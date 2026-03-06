@@ -1,0 +1,22 @@
+[
+    {
+        "title": "Role Name",
+        "key": "roleName"
+    },
+    {
+        "title": "View Project",
+        "key": "viewProject"
+    },
+    {
+        "title": "Update Project",
+        "key": "updateProject"
+    },
+    {
+        "title": "Upload Project",
+        "key": "uploadProject"
+    },
+    {
+        "title": "Download Project",
+        "key": "downloadProject"
+    }
+]

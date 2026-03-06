@@ -1,0 +1,46 @@
+[
+        {
+          "question": "How do I create a new project?",
+          "answer": "At the top of the webpage, next to the “PROJECTS” dropdown, there is a plus button. Click this button to create a new project. Here you can toggle between Business Rules and ETL, and give the project a name, description, and version."
+        },
+        {
+          "question": "How do I create a new flow?",
+          "answer": "Once you enter a project, you can create a new flow. In the left pane, next to “Existing Data Flows”, there is a plus button. Click this button to create a new flow. Here you can give your flow a name and description."
+        },
+        {
+          "question": "What capabilities does KLC 2.0 have in an ETL flow?",
+          "answer": "The capabilities of an ETL flow are housed in different node types on the right side of the flow. To add a node to your flow, drag and drop a node from the list into your window. The node types are: File Input, File Output, Database Input, Database Output, SQL Query, Decision Table, Data Transform, Data Merge, Data Filter, Data Purge, File Replicate, Invoke Service."
+        },
+        {
+          "question": "What file types are supported for file input and output.",
+          "answer": "CSV, Delimited, Parquet, XML, JSON."
+        },
+        {
+          "question": "What is an invoke service node?",
+          "answer": "An invoke service node can call three things: data flow, custom function, API endpoint. Data Flow: Execute another data flow that exists in your project. Custom Function: Execute a custom function written by the user."
+        },
+        {
+          "question": "Can I add environment variables to my flow?",
+          "answer": "Yes. You can add environment variables by uploading a properties file or manually adding to the “Manage Environment Variables” section."
+        },
+        {
+          "question": "Can I upload an existing process to a flow?",
+          "answer": "Yes. You can upload a file to the flow via the “Import File” button across the top menu of your flow. Accepted file types include JSON, YAML, and Talend XML."
+        },
+        {
+          "question": "Can I download my flow as a file?",
+          "answer": "Yes. You can generate your flow via the “Generate Output” button across the top menu of your flow. You can generate as JSON, YAML, or Pyspark code."
+        },
+        {
+          "question": "What YAML actions are supported by KLC 2.0?",
+          "answer": "The following YAML actions are supported. When uploading a YAML file, the nodes will be created in this way: EXTRACT : File Input/Database Input, MERGE : SQL Query, TRANSFORM : Data Transform, REPLICATE : File Replicate, PURGE : Data Purge, INCLUDE : Invoke Service, LOAD : File Output/Database Output, EXECUTE : Invoke Service."
+        },
+        {
+          "question": "How do I run my flow?",
+          "answer": "You can execute your flow in different ways. The “Run Flow” button in the menu across the top will execute all nodes in your flow."
+        },
+        {
+          "question": "How do I save my flow?",
+          "answer": "You can save your flow by clicking the “Save Flow” button in the menu across the top."
+        }
+      ]

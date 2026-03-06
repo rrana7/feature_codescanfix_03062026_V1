@@ -1,0 +1,24 @@
+version = 0.1
+[default]
+[default.deploy]
+[default.deploy.parameters]
+stack_name = "glue-spark-sql"
+region = "us-east-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "S3BucketName=\"kpmg-low-code/spark-sql\""
+image_repositories = []
+resolve_s3 = true
+s3_prefix = "glue-spark-sql"
+
+[dev]
+[dev.deploy]
+[dev.deploy.parameters]
+stack_name = "glue-spark-sql-dev"
+region = "us-east-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "S3BucketName=\"kpmg-low-code/spark-sql-dev\""
+image_repositories = []
+resolve_s3 = true
+s3_prefix = "glue-spark-sql-dev"

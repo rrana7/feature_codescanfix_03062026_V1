@@ -1,0 +1,4 @@
+{
+    "_comment": "This file has been replaced by allowableFileSources.js for dynamic cloud platform support",
+    "_note": "Please import from '@/data/allowableFileSources.js' instead"
+}

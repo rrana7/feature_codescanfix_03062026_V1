@@ -1,0 +1,3075 @@
+{
+  "id": 49,
+  "flow": {
+    "nodes": [
+      {
+        "id": "dndnode_1",
+        "type": "input-file",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_1",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "input_clean_ap_data",
+            "description": "Data input from common data model - ERP interface or manually uploaded client deliverable documents",
+            "dataBackbone": null,
+            "fileType": "xlsx",
+            "fileDelimiter": null,
+            "fileHasHeaders": "yes",
+            "fileSource": "local",
+            "fileName": "Clean AP Data.xlsx",
+            "fileData": null,
+            "s3Credentials": null,
+            "s3BucketName": null,
+            "s3FilePath": null,
+            "fileRowLimit": null,
+            "validated": true,
+            "excelSheetName": "Sheet1",
+            "cacheDF": null,
+            "srcNumberOfRepartitions": null,
+            "documentTableIndex": null
+          },
+          "inputNodes": []
+        }
+      },
+      {
+        "id": "dndnode_2",
+        "type": "sql-query",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_2",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "transpose_ap_fields",
+            "description": "Unpivot all AP fields to Name/Value pairs for field selection",
+            "queryText": "SELECT [Plant ID Desc] AS [Name], [Plant ID Desc] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Profit Center' AS [Name], [Profit Center] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'HFM' AS [Name], [HFM] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Vendor ID' AS [Name], [Vendor ID] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Vendor Name' AS [Name], [Vendor Name] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'GL Account ID' AS [Name], [GL Account ID] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Financial Document ID' AS [Name], [Financial Document ID] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Purchasing Group (Buyer)' AS [Name], [Purchasing Group (Buyer)] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Buyer Name' AS [Name], [Buyer Name] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Requisitioner' AS [Name], [Requisitioner] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Plant ID' AS [Name], [Plant ID] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Plant Name' AS [Name], [Plant Name] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Doc Type' AS [Name], [Doc Type] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Document Type Description' AS [Name], [Document Type Description] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Document Date' AS [Name], [Document Date] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Posting Date' AS [Name], [Posting Date] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Days from Document Date' AS [Name], [Days from Document Date] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Purchase Order' AS [Name], [Purchase Order] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Purchase Order Line Item' AS [Name], [Purchase Order Line Item] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Honeywell Part Num' AS [Name], [Honeywell Part Num] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Part Num Description' AS [Name], [Part Num Description] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Local Currency Amount' AS [Name], [Local Currency Amount] AS [Value] FROM input_clean_ap_data UNION ALL SELECT '0 Days Amount' AS [Name], [0 Days Amount] AS [Value] FROM input_clean_ap_data UNION ALL SELECT '1-30 Days Amount' AS [Name], [1-30 Days Amount] AS [Value] FROM input_clean_ap_data UNION ALL SELECT '31-60 Days Amount' AS [Name], [31-60 Days Amount] AS [Value] FROM input_clean_ap_data UNION ALL SELECT '61-90 Days Amount' AS [Name], [61-90 Days Amount] AS [Value] FROM input_clean_ap_data UNION ALL SELECT '91-180 Days Amount' AS [Name], [91-180 Days Amount] AS [Value] FROM input_clean_ap_data UNION ALL SELECT '181 Days-1 Yr Amount' AS [Name], [181 Days-1 Yr Amount] AS [Value] FROM input_clean_ap_data UNION ALL SELECT '1Yr + Days Amount' AS [Name], [1Yr + Days Amount] AS [Value] FROM input_clean_ap_data UNION ALL SELECT 'Decision' AS [Name], [Decision] AS [Value] FROM input_clean_ap_data",
+            "validated": true,
+            "cacheDF": null,
+            "dataFileLocation": null,
+            "sourceName": [
+              {
+                "alias": "input_clean_ap_data",
+                "type": "input-file"
+              }
+            ]
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_1",
+              "value": {
+                "id": "dndnode_1",
+                "alias": "input_clean_ap_data",
+                "type": "input-file"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_3",
+        "type": "sql-query",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_3",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "unique_field_options",
+            "description": "Get unique field names for user dropdown selection",
+            "queryText": "SELECT DISTINCT [Name] AS [Field Options] FROM transpose_ap_fields",
+            "validated": true,
+            "cacheDF": null,
+            "dataFileLocation": null,
+            "sourceName": [
+              {
+                "alias": "transpose_ap_fields",
+                "type": "sql-query"
+              }
+            ]
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_2",
+              "value": {
+                "id": "dndnode_2",
+                "alias": "transpose_ap_fields",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_4",
+        "type": "data-filter",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_4",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "filter_profit_center_selection",
+            "description": "User selected Profit Center field from dropdown",
+            "sourceName": {
+              "id": "dndnode_3",
+              "alias": "unique_field_options",
+              "type": "sql-query"
+            },
+            "attribute": {
+              "entity": "unique_field_options",
+              "attribute": "Field Options"
+            },
+            "operator": "is",
+            "expression": "Profit Center",
+            "dataModelAttributes": [],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_3",
+              "value": {
+                "id": "dndnode_3",
+                "alias": "unique_field_options",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_5",
+        "type": "data-merge",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_5",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "join_profit_center_with_transpose",
+            "description": "Join selected field with transposed data to get Profit Center values",
+            "joinType": "inner",
+            "leftInput": {
+              "id": "dndnode_4",
+              "alias": "filter_profit_center_selection",
+              "type": "data-filter"
+            },
+            "rightInput": {
+              "id": "dndnode_2",
+              "alias": "transpose_ap_fields",
+              "type": "sql-query"
+            },
+            "joinKey": "Field Options",
+            "validated": true,
+            "cacheDF": null
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_4",
+              "value": {
+                "id": "dndnode_4",
+                "alias": "filter_profit_center_selection",
+                "type": "data-filter"
+              }
+            },
+            {
+              "title": "dndnode_2",
+              "value": {
+                "id": "dndnode_2",
+                "alias": "transpose_ap_fields",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_6",
+        "type": "sql-query",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_6",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "unique_profit_centers",
+            "description": "Get unique Profit Center values for user template",
+            "queryText": "SELECT DISTINCT [Value] AS [Profit Center] FROM join_profit_center_with_transpose",
+            "validated": true,
+            "cacheDF": null,
+            "dataFileLocation": null,
+            "sourceName": [
+              {
+                "alias": "join_profit_center_with_transpose",
+                "type": "data-merge"
+              }
+            ]
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_5",
+              "value": {
+                "id": "dndnode_5",
+                "alias": "join_profit_center_with_transpose",
+                "type": "data-merge"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_7",
+        "type": "data-transform",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_7",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "add_reported_column",
+            "description": "Add blank Reported column for user to populate",
+            "sourceName": {
+              "id": "dndnode_6",
+              "alias": "unique_profit_centers",
+              "type": "sql-query"
+            },
+            "columnMapping": [
+              {
+                "include": true,
+                "source": "Profit Center",
+                "target": "Profit Center",
+                "dataType": "string",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "",
+                "target": "Reported",
+                "dataType": "string",
+                "transform": "''",
+                "existing": false
+              }
+            ],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_6",
+              "value": {
+                "id": "dndnode_6",
+                "alias": "unique_profit_centers",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_8",
+        "type": "input-file",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_8",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "input_ap_user_template",
+            "description": "User uploaded template with Reported and Decision columns populated",
+            "dataBackbone": null,
+            "fileType": "xlsx",
+            "fileDelimiter": null,
+            "fileHasHeaders": "yes",
+            "fileSource": "local",
+            "fileName": "AP User Template.xlsx",
+            "fileData": null,
+            "s3Credentials": null,
+            "s3BucketName": null,
+            "s3FilePath": null,
+            "fileRowLimit": null,
+            "validated": true,
+            "excelSheetName": "Sheet1",
+            "cacheDF": null,
+            "srcNumberOfRepartitions": null,
+            "documentTableIndex": null
+          },
+          "inputNodes": []
+        }
+      },
+      {
+        "id": "dndnode_9",
+        "type": "data-merge",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_9",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "join_ap_with_reported",
+            "description": "Join AP data with user template to add Reported and Decision columns",
+            "joinType": "inner",
+            "leftInput": {
+              "id": "dndnode_1",
+              "alias": "input_clean_ap_data",
+              "type": "input-file"
+            },
+            "rightInput": {
+              "id": "dndnode_8",
+              "alias": "input_ap_user_template",
+              "type": "input-file"
+            },
+            "joinKey": "Profit Center",
+            "validated": true,
+            "cacheDF": null
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_1",
+              "value": {
+                "id": "dndnode_1",
+                "alias": "input_clean_ap_data",
+                "type": "input-file"
+              }
+            },
+            {
+              "title": "dndnode_8",
+              "value": {
+                "id": "dndnode_8",
+                "alias": "input_ap_user_template",
+                "type": "input-file"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_10",
+        "type": "data-filter",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_10",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "filter_purchase_order_selection",
+            "description": "User selected Purchase Order field from dropdown",
+            "sourceName": {
+              "id": "dndnode_3",
+              "alias": "unique_field_options",
+              "type": "sql-query"
+            },
+            "attribute": {
+              "entity": "unique_field_options",
+              "attribute": "Field Options"
+            },
+            "operator": "is",
+            "expression": "Purchase Order",
+            "dataModelAttributes": [],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_3",
+              "value": {
+                "id": "dndnode_3",
+                "alias": "unique_field_options",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_11",
+        "type": "data-merge",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_11",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "join_purchase_order_with_transpose",
+            "description": "Join selected field with transposed data to get Purchase Order values",
+            "joinType": "inner",
+            "leftInput": {
+              "id": "dndnode_10",
+              "alias": "filter_purchase_order_selection",
+              "type": "data-filter"
+            },
+            "rightInput": {
+              "id": "dndnode_2",
+              "alias": "transpose_ap_fields",
+              "type": "sql-query"
+            },
+            "joinKey": "Field Options",
+            "validated": true,
+            "cacheDF": null
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_10",
+              "value": {
+                "id": "dndnode_10",
+                "alias": "filter_purchase_order_selection",
+                "type": "data-filter"
+              }
+            },
+            {
+              "title": "dndnode_2",
+              "value": {
+                "id": "dndnode_2",
+                "alias": "transpose_ap_fields",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_12",
+        "type": "sql-query",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_12",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "unique_purchase_orders",
+            "description": "Get unique Purchase Order values for user template",
+            "queryText": "SELECT DISTINCT [Value] AS [Purchase Order] FROM join_purchase_order_with_transpose",
+            "validated": true,
+            "cacheDF": null,
+            "dataFileLocation": null,
+            "sourceName": [
+              {
+                "alias": "join_purchase_order_with_transpose",
+                "type": "data-merge"
+              }
+            ]
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_11",
+              "value": {
+                "id": "dndnode_11",
+                "alias": "join_purchase_order_with_transpose",
+                "type": "data-merge"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_13",
+        "type": "data-transform",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_13",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "add_decision_column",
+            "description": "Add blank Decision column for user to populate",
+            "sourceName": {
+              "id": "dndnode_12",
+              "alias": "unique_purchase_orders",
+              "type": "sql-query"
+            },
+            "columnMapping": [
+              {
+                "include": true,
+                "source": "Purchase Order",
+                "target": "Purchase Order",
+                "dataType": "string",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "",
+                "target": "Decision",
+                "dataType": "string",
+                "transform": "''",
+                "existing": false
+              }
+            ],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_12",
+              "value": {
+                "id": "dndnode_12",
+                "alias": "unique_purchase_orders",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_14",
+        "type": "input-file",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_14",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "input_ap_user_template2",
+            "description": "User uploaded template with Decision column populated for Purchase Orders",
+            "dataBackbone": null,
+            "fileType": "xlsx",
+            "fileDelimiter": null,
+            "fileHasHeaders": "yes",
+            "fileSource": "local",
+            "fileName": "AP User Template2.xlsx",
+            "fileData": null,
+            "s3Credentials": null,
+            "s3BucketName": null,
+            "s3FilePath": null,
+            "fileRowLimit": null,
+            "validated": true,
+            "excelSheetName": "Sheet1",
+            "cacheDF": null,
+            "srcNumberOfRepartitions": null,
+            "documentTableIndex": null
+          },
+          "inputNodes": []
+        }
+      },
+      {
+        "id": "dndnode_15",
+        "type": "data-merge",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_15",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "join_ap_with_decision",
+            "description": "Join AP data with user template to add Decision column for Purchase Orders",
+            "joinType": "inner",
+            "leftInput": {
+              "id": "dndnode_9",
+              "alias": "join_ap_with_reported",
+              "type": "data-merge"
+            },
+            "rightInput": {
+              "id": "dndnode_14",
+              "alias": "input_ap_user_template2",
+              "type": "input-file"
+            },
+            "joinKey": "Purchase Order",
+            "validated": true,
+            "cacheDF": null
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_9",
+              "value": {
+                "id": "dndnode_9",
+                "alias": "join_ap_with_reported",
+                "type": "data-merge"
+              }
+            },
+            {
+              "title": "dndnode_14",
+              "value": {
+                "id": "dndnode_14",
+                "alias": "input_ap_user_template2",
+                "type": "input-file"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_16",
+        "type": "data-filter",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_16",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "filter_decision_split",
+            "description": "Filter for AP records with Split decision",
+            "sourceName": {
+              "id": "dndnode_15",
+              "alias": "join_ap_with_decision",
+              "type": "data-merge"
+            },
+            "attribute": {
+              "entity": "join_ap_with_decision",
+              "attribute": "Decision"
+            },
+            "operator": "is",
+            "expression": "Split",
+            "dataModelAttributes": [],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_15",
+              "value": {
+                "id": "dndnode_15",
+                "alias": "join_ap_with_decision",
+                "type": "data-merge"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_17",
+        "type": "sql-query",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_17",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "summarize_split_ap",
+            "description": "Aggregate Split AP by Profit Center, GL Account, Purchase Order",
+            "queryText": "SELECT [Profit Center], [GL Account ID], [Purchase Order], [Decision], SUM([Local Currency Amount]) AS [Local Currency Amount] FROM filter_decision_split GROUP BY [Profit Center], [GL Account ID], [Purchase Order], [Decision]",
+            "validated": true,
+            "cacheDF": null,
+            "dataFileLocation": null,
+            "sourceName": [
+              {
+                "alias": "filter_decision_split",
+                "type": "data-filter"
+              }
+            ]
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_16",
+              "value": {
+                "id": "dndnode_16",
+                "alias": "filter_decision_split",
+                "type": "data-filter"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_18",
+        "type": "data-transform",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_18",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "add_allocation_percentage",
+            "description": "Add 50% allocation percentage for split",
+            "sourceName": {
+              "id": "dndnode_17",
+              "alias": "summarize_split_ap",
+              "type": "sql-query"
+            },
+            "columnMapping": [
+              {
+                "include": true,
+                "source": "*",
+                "target": "*",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "",
+                "target": "Allocation %",
+                "dataType": "numeric",
+                "transform": "0.5",
+                "existing": false
+              }
+            ],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_17",
+              "value": {
+                "id": "dndnode_17",
+                "alias": "summarize_split_ap",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_19",
+        "type": "data-transform",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_19",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "calculate_allocated_amount",
+            "description": "Calculate allocated amount based on decision and allocation percentage",
+            "sourceName": {
+              "id": "dndnode_18",
+              "alias": "add_allocation_percentage",
+              "type": "data-transform"
+            },
+            "columnMapping": [
+              {
+                "include": true,
+                "source": "*",
+                "target": "*",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "",
+                "target": "Allocated Amount",
+                "dataType": "numeric",
+                "transform": "CASE WHEN [Decision]='Split' THEN [Allocation %]*[Local Currency Amount] WHEN [Decision]='SpinCo' THEN [Local Currency Amount] ELSE 0 END",
+                "existing": false
+              }
+            ],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_18",
+              "value": {
+                "id": "dndnode_18",
+                "alias": "add_allocation_percentage",
+                "type": "data-transform"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_20",
+        "type": "data-filter",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_20",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "filter_reported_new_co_split",
+            "description": "Filter for Split AP reported to New Co",
+            "sourceName": {
+              "id": "dndnode_16",
+              "alias": "filter_decision_split",
+              "type": "data-filter"
+            },
+            "attribute": {
+              "entity": "filter_decision_split",
+              "attribute": "Reported"
+            },
+            "operator": "is",
+            "expression": "New Co",
+            "dataModelAttributes": [],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_16",
+              "value": {
+                "id": "dndnode_16",
+                "alias": "filter_decision_split",
+                "type": "data-filter"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_21",
+        "type": "sql-query",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_21",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "summarize_split_reported_new_co",
+            "description": "Aggregate Split AP reported to New Co",
+            "queryText": "SELECT [Profit Center], [Purchase Order], [GL Account ID], SUM([Local Currency Amount]) AS [Local Currency Amount] FROM filter_reported_new_co_split GROUP BY [Profit Center], [Purchase Order], [GL Account ID]",
+            "validated": true,
+            "cacheDF": null,
+            "dataFileLocation": null,
+            "sourceName": [
+              {
+                "alias": "filter_reported_new_co_split",
+                "type": "data-filter"
+              }
+            ]
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_20",
+              "value": {
+                "id": "dndnode_20",
+                "alias": "filter_reported_new_co_split",
+                "type": "data-filter"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_22",
+        "type": "data-transform",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_22",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "negate_split_amount",
+            "description": "Negate amount for debit entry",
+            "sourceName": {
+              "id": "dndnode_21",
+              "alias": "summarize_split_reported_new_co",
+              "type": "sql-query"
+            },
+            "columnMapping": [
+              {
+                "include": true,
+                "source": "*",
+                "target": "*",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "Local Currency Amount",
+                "target": "Local Currency Amount",
+                "dataType": "numeric",
+                "transform": "-1*[Local Currency Amount]",
+                "existing": true
+              }
+            ],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_21",
+              "value": {
+                "id": "dndnode_21",
+                "alias": "summarize_split_reported_new_co",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_23",
+        "type": "sql-query",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_23",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "summarize_allocated_split",
+            "description": "Aggregate allocated split amounts",
+            "queryText": "SELECT [Profit Center], [Purchase Order], [GL Account ID], SUM([Local Currency Amount]) AS [Local Currency Amount] FROM add_allocation_percentage GROUP BY [Profit Center], [Purchase Order], [GL Account ID]",
+            "validated": true,
+            "cacheDF": null,
+            "dataFileLocation": null,
+            "sourceName": [
+              {
+                "alias": "add_allocation_percentage",
+                "type": "data-transform"
+              }
+            ]
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_18",
+              "value": {
+                "id": "dndnode_18",
+                "alias": "add_allocation_percentage",
+                "type": "data-transform"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_24",
+        "type": "data-transform",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_24",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "add_je_metadata_split",
+            "description": "Add journal entry metadata for split AP",
+            "sourceName": {
+              "id": "dndnode_23",
+              "alias": "summarize_allocated_split",
+              "type": "sql-query"
+            },
+            "columnMapping": [
+              {
+                "include": true,
+                "source": "*",
+                "target": "*",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "",
+                "target": "Period",
+                "dataType": "string",
+                "transform": "'2020YTD'",
+                "existing": false
+              },
+              {
+                "include": true,
+                "source": "Profit Center",
+                "target": "Profit Center",
+                "dataType": "string",
+                "transform": "'123456ABC'",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "",
+                "target": "Currency",
+                "dataType": "string",
+                "transform": "'USD'",
+                "existing": false
+              },
+              {
+                "include": true,
+                "source": "",
+                "target": "Adjustment",
+                "dataType": "string",
+                "transform": "'A'",
+                "existing": false
+              },
+              {
+                "include": true,
+                "source": "",
+                "target": "Line Description",
+                "dataType": "string",
+                "transform": "'To bring in accounts payable balances specifically identified by Management as related to HQS operations'",
+                "existing": false
+              }
+            ],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_23",
+              "value": {
+                "id": "dndnode_23",
+                "alias": "summarize_allocated_split",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_25",
+        "type": "data-transform",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_25",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "rename_split_columns",
+            "description": "Rename columns for journal entry format",
+            "sourceName": {
+              "id": "dndnode_24",
+              "alias": "add_je_metadata_split",
+              "type": "data-transform"
+            },
+            "columnMapping": [
+              {
+                "include": true,
+                "source": "GL Account ID",
+                "target": "Account",
+                "dataType": "string",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "Local Currency Amount",
+                "target": "Amount",
+                "dataType": "numeric",
+                "existing": true
+              }
+            ],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_24",
+              "value": {
+                "id": "dndnode_24",
+                "alias": "add_je_metadata_split",
+                "type": "data-transform"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_26",
+        "type": "data-transform",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_26",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "create_npi_offset_split",
+            "description": "Create NPI offset entry for split AP",
+            "sourceName": {
+              "id": "dndnode_25",
+              "alias": "rename_split_columns",
+              "type": "data-transform"
+            },
+            "columnMapping": [
+              {
+                "include": true,
+                "source": "*",
+                "target": "*",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "Amount",
+                "target": "Amount",
+                "dataType": "numeric",
+                "transform": "[Amount]*-1",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "Account",
+                "target": "Account",
+                "dataType": "string",
+                "transform": "'NPI'",
+                "existing": true
+              }
+            ],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_25",
+              "value": {
+                "id": "dndnode_25",
+                "alias": "rename_split_columns",
+                "type": "data-transform"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_27",
+        "type": "sql-query",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_27",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "union_split_je_lines_1",
+            "description": "Union split JE debit and credit lines",
+            "queryText": "SELECT * FROM rename_split_columns UNION ALL SELECT * FROM create_npi_offset_split",
+            "validated": true,
+            "cacheDF": null,
+            "dataFileLocation": null,
+            "sourceName": [
+              {
+                "alias": "rename_split_columns",
+                "type": "data-transform"
+              },
+              {
+                "alias": "create_npi_offset_split",
+                "type": "data-transform"
+              }
+            ]
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_25",
+              "value": {
+                "id": "dndnode_25",
+                "alias": "rename_split_columns",
+                "type": "data-transform"
+              }
+            },
+            {
+              "title": "dndnode_26",
+              "value": {
+                "id": "dndnode_26",
+                "alias": "create_npi_offset_split",
+                "type": "data-transform"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_28",
+        "type": "data-transform",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_28",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "create_pc2_offset_split",
+            "description": "Create PC2 offset entry for split AP",
+            "sourceName": {
+              "id": "dndnode_27",
+              "alias": "union_split_je_lines_1",
+              "type": "sql-query"
+            },
+            "columnMapping": [
+              {
+                "include": true,
+                "source": "*",
+                "target": "*",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "Amount",
+                "target": "Amount",
+                "dataType": "numeric",
+                "transform": "[Amount]*-1",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "Profit Center",
+                "target": "Profit Center",
+                "dataType": "string",
+                "transform": "'PC2'",
+                "existing": true
+              }
+            ],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_27",
+              "value": {
+                "id": "dndnode_27",
+                "alias": "union_split_je_lines_1",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_29",
+        "type": "sql-query",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_29",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "union_split_je_complete",
+            "description": "Complete split AP journal entry with all lines",
+            "queryText": "SELECT * FROM union_split_je_lines_1 UNION ALL SELECT * FROM create_pc2_offset_split",
+            "validated": true,
+            "cacheDF": null,
+            "dataFileLocation": null,
+            "sourceName": [
+              {
+                "alias": "union_split_je_lines_1",
+                "type": "sql-query"
+              },
+              {
+                "alias": "create_pc2_offset_split",
+                "type": "data-transform"
+              }
+            ]
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_27",
+              "value": {
+                "id": "dndnode_27",
+                "alias": "union_split_je_lines_1",
+                "type": "sql-query"
+              }
+            },
+            {
+              "title": "dndnode_28",
+              "value": {
+                "id": "dndnode_28",
+                "alias": "create_pc2_offset_split",
+                "type": "data-transform"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_30",
+        "type": "data-filter",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_30",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "filter_decision_new_co",
+            "description": "Filter for AP records with New Co decision",
+            "sourceName": {
+              "id": "dndnode_15",
+              "alias": "join_ap_with_decision",
+              "type": "data-merge"
+            },
+            "attribute": {
+              "entity": "join_ap_with_decision",
+              "attribute": "Decision"
+            },
+            "operator": "is",
+            "expression": "New Co",
+            "dataModelAttributes": [],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_15",
+              "value": {
+                "id": "dndnode_15",
+                "alias": "join_ap_with_decision",
+                "type": "data-merge"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_31",
+        "type": "data-filter",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_31",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "filter_reported_not_new_co",
+            "description": "Filter for New Co decision AP not reported to New Co",
+            "sourceName": {
+              "id": "dndnode_30",
+              "alias": "filter_decision_new_co",
+              "type": "data-filter"
+            },
+            "attribute": {
+              "entity": "filter_decision_new_co",
+              "attribute": "Reported"
+            },
+            "operator": "is not",
+            "expression": "New Co",
+            "dataModelAttributes": [],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_30",
+              "value": {
+                "id": "dndnode_30",
+                "alias": "filter_decision_new_co",
+                "type": "data-filter"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_32",
+        "type": "sql-query",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_32",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "summarize_new_co_not_reported",
+            "description": "Aggregate New Co AP not reported to New Co",
+            "queryText": "SELECT [Profit Center], [GL Account ID], [Purchase Order], [Decision], SUM([Local Currency Amount]) AS [Local Currency Amount] FROM filter_reported_not_new_co GROUP BY [Profit Center], [GL Account ID], [Purchase Order], [Decision]",
+            "validated": true,
+            "cacheDF": null,
+            "dataFileLocation": null,
+            "sourceName": [
+              {
+                "alias": "filter_reported_not_new_co",
+                "type": "data-filter"
+              }
+            ]
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_31",
+              "value": {
+                "id": "dndnode_31",
+                "alias": "filter_reported_not_new_co",
+                "type": "data-filter"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_33",
+        "type": "data-transform",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_33",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "add_je_metadata_new_co",
+            "description": "Add journal entry metadata for New Co AP",
+            "sourceName": {
+              "id": "dndnode_32",
+              "alias": "summarize_new_co_not_reported",
+              "type": "sql-query"
+            },
+            "columnMapping": [
+              {
+                "include": true,
+                "source": "*",
+                "target": "*",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "",
+                "target": "Period",
+                "dataType": "string",
+                "transform": "'2020YTD'",
+                "existing": false
+              },
+              {
+                "include": true,
+                "source": "Profit Center",
+                "target": "Profit Center",
+                "dataType": "string",
+                "transform": "'123456ABC'",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "",
+                "target": "Currency",
+                "dataType": "string",
+                "transform": "'USD'",
+                "existing": false
+              },
+              {
+                "include": true,
+                "source": "",
+                "target": "Adjustment",
+                "dataType": "string",
+                "transform": "'A'",
+                "existing": false
+              },
+              {
+                "include": true,
+                "source": "",
+                "target": "Line Description",
+                "dataType": "string",
+                "transform": "'To bring in accounts payable balances specifically identified by Management as related to HQS operations'",
+                "existing": false
+              }
+            ],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_32",
+              "value": {
+                "id": "dndnode_32",
+                "alias": "summarize_new_co_not_reported",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_34",
+        "type": "data-transform",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_34",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "rename_new_co_columns",
+            "description": "Rename columns for journal entry format",
+            "sourceName": {
+              "id": "dndnode_33",
+              "alias": "add_je_metadata_new_co",
+              "type": "data-transform"
+            },
+            "columnMapping": [
+              {
+                "include": true,
+                "source": "GL Account ID",
+                "target": "Account",
+                "dataType": "string",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "Local Currency Amount",
+                "target": "Amount",
+                "dataType": "numeric",
+                "existing": true
+              }
+            ],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_33",
+              "value": {
+                "id": "dndnode_33",
+                "alias": "add_je_metadata_new_co",
+                "type": "data-transform"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_35",
+        "type": "data-transform",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_35",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "create_npi_offset_new_co",
+            "description": "Create NPI offset entry for New Co AP",
+            "sourceName": {
+              "id": "dndnode_34",
+              "alias": "rename_new_co_columns",
+              "type": "data-transform"
+            },
+            "columnMapping": [
+              {
+                "include": true,
+                "source": "*",
+                "target": "*",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "Amount",
+                "target": "Amount",
+                "dataType": "numeric",
+                "transform": "[Amount]*-1",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "Account",
+                "target": "Account",
+                "dataType": "string",
+                "transform": "'NPI'",
+                "existing": true
+              }
+            ],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_34",
+              "value": {
+                "id": "dndnode_34",
+                "alias": "rename_new_co_columns",
+                "type": "data-transform"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_36",
+        "type": "sql-query",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_36",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "union_new_co_je_lines_1",
+            "description": "Union New Co JE debit and credit lines",
+            "queryText": "SELECT * FROM rename_new_co_columns UNION ALL SELECT * FROM create_npi_offset_new_co",
+            "validated": true,
+            "cacheDF": null,
+            "dataFileLocation": null,
+            "sourceName": [
+              {
+                "alias": "rename_new_co_columns",
+                "type": "data-transform"
+              },
+              {
+                "alias": "create_npi_offset_new_co",
+                "type": "data-transform"
+              }
+            ]
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_34",
+              "value": {
+                "id": "dndnode_34",
+                "alias": "rename_new_co_columns",
+                "type": "data-transform"
+              }
+            },
+            {
+              "title": "dndnode_35",
+              "value": {
+                "id": "dndnode_35",
+                "alias": "create_npi_offset_new_co",
+                "type": "data-transform"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_37",
+        "type": "data-transform",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_37",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "create_pc2_offset_new_co",
+            "description": "Create PC2 offset entry for New Co AP",
+            "sourceName": {
+              "id": "dndnode_36",
+              "alias": "union_new_co_je_lines_1",
+              "type": "sql-query"
+            },
+            "columnMapping": [
+              {
+                "include": true,
+                "source": "*",
+                "target": "*",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "Amount",
+                "target": "Amount",
+                "dataType": "numeric",
+                "transform": "[Amount]*-1",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "Profit Center",
+                "target": "Profit Center",
+                "dataType": "string",
+                "transform": "'PC2'",
+                "existing": true
+              }
+            ],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_36",
+              "value": {
+                "id": "dndnode_36",
+                "alias": "union_new_co_je_lines_1",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_38",
+        "type": "sql-query",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_38",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "union_new_co_je_complete",
+            "description": "Complete New Co AP journal entry with all lines",
+            "queryText": "SELECT * FROM union_new_co_je_lines_1 UNION ALL SELECT * FROM create_pc2_offset_new_co",
+            "validated": true,
+            "cacheDF": null,
+            "dataFileLocation": null,
+            "sourceName": [
+              {
+                "alias": "union_new_co_je_lines_1",
+                "type": "sql-query"
+              },
+              {
+                "alias": "create_pc2_offset_new_co",
+                "type": "data-transform"
+              }
+            ]
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_36",
+              "value": {
+                "id": "dndnode_36",
+                "alias": "union_new_co_je_lines_1",
+                "type": "sql-query"
+              }
+            },
+            {
+              "title": "dndnode_37",
+              "value": {
+                "id": "dndnode_37",
+                "alias": "create_pc2_offset_new_co",
+                "type": "data-transform"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_39",
+        "type": "data-filter",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_39",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "filter_reported_new_co_only",
+            "description": "Filter for New Co decision AP reported to New Co",
+            "sourceName": {
+              "id": "dndnode_30",
+              "alias": "filter_decision_new_co",
+              "type": "data-filter"
+            },
+            "attribute": {
+              "entity": "filter_decision_new_co",
+              "attribute": "Reported"
+            },
+            "operator": "is",
+            "expression": "New Co",
+            "dataModelAttributes": [],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_30",
+              "value": {
+                "id": "dndnode_30",
+                "alias": "filter_decision_new_co",
+                "type": "data-filter"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_40",
+        "type": "sql-query",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_40",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "summarize_new_co_reported",
+            "description": "Aggregate New Co AP reported to New Co",
+            "queryText": "SELECT [Profit Center], [GL Account ID], [Purchase Order], [Decision], SUM([Local Currency Amount]) AS [Local Currency Amount] FROM filter_reported_new_co_only GROUP BY [Profit Center], [GL Account ID], [Purchase Order], [Decision]",
+            "validated": true,
+            "cacheDF": null,
+            "dataFileLocation": null,
+            "sourceName": [
+              {
+                "alias": "filter_reported_new_co_only",
+                "type": "data-filter"
+              }
+            ]
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_39",
+              "value": {
+                "id": "dndnode_39",
+                "alias": "filter_reported_new_co_only",
+                "type": "data-filter"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_41",
+        "type": "data-transform",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_41",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "add_je_metadata_reported_new_co",
+            "description": "Add journal entry metadata for reported New Co AP",
+            "sourceName": {
+              "id": "dndnode_40",
+              "alias": "summarize_new_co_reported",
+              "type": "sql-query"
+            },
+            "columnMapping": [
+              {
+                "include": true,
+                "source": "*",
+                "target": "*",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "",
+                "target": "Period",
+                "dataType": "string",
+                "transform": "'2020YTD'",
+                "existing": false
+              },
+              {
+                "include": true,
+                "source": "Profit Center",
+                "target": "Profit Center",
+                "dataType": "string",
+                "transform": "'123456ABC'",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "",
+                "target": "Currency",
+                "dataType": "string",
+                "transform": "'USD'",
+                "existing": false
+              },
+              {
+                "include": true,
+                "source": "",
+                "target": "Adjustment",
+                "dataType": "string",
+                "transform": "'A'",
+                "existing": false
+              },
+              {
+                "include": true,
+                "source": "",
+                "target": "Line Description",
+                "dataType": "string",
+                "transform": "'To bring in accounts payable balances specifically identified by Management as related to HQS operations'",
+                "existing": false
+              }
+            ],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_40",
+              "value": {
+                "id": "dndnode_40",
+                "alias": "summarize_new_co_reported",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_42",
+        "type": "data-transform",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_42",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "rename_reported_new_co_columns",
+            "description": "Rename columns for journal entry format",
+            "sourceName": {
+              "id": "dndnode_41",
+              "alias": "add_je_metadata_reported_new_co",
+              "type": "data-transform"
+            },
+            "columnMapping": [
+              {
+                "include": true,
+                "source": "GL Account ID",
+                "target": "Account",
+                "dataType": "string",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "Local Currency Amount",
+                "target": "Amount",
+                "dataType": "numeric",
+                "existing": true
+              }
+            ],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_41",
+              "value": {
+                "id": "dndnode_41",
+                "alias": "add_je_metadata_reported_new_co",
+                "type": "data-transform"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_43",
+        "type": "data-transform",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_43",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "create_npi_offset_reported_new_co",
+            "description": "Create NPI offset entry for reported New Co AP",
+            "sourceName": {
+              "id": "dndnode_42",
+              "alias": "rename_reported_new_co_columns",
+              "type": "data-transform"
+            },
+            "columnMapping": [
+              {
+                "include": true,
+                "source": "*",
+                "target": "*",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "Amount",
+                "target": "Amount",
+                "dataType": "numeric",
+                "transform": "[Amount]*-1",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "Account",
+                "target": "Account",
+                "dataType": "string",
+                "transform": "'NPI'",
+                "existing": true
+              }
+            ],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_42",
+              "value": {
+                "id": "dndnode_42",
+                "alias": "rename_reported_new_co_columns",
+                "type": "data-transform"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_44",
+        "type": "sql-query",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_44",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "union_reported_new_co_je_lines_1",
+            "description": "Union reported New Co JE debit and credit lines",
+            "queryText": "SELECT * FROM rename_reported_new_co_columns UNION ALL SELECT * FROM create_npi_offset_reported_new_co",
+            "validated": true,
+            "cacheDF": null,
+            "dataFileLocation": null,
+            "sourceName": [
+              {
+                "alias": "rename_reported_new_co_columns",
+                "type": "data-transform"
+              },
+              {
+                "alias": "create_npi_offset_reported_new_co",
+                "type": "data-transform"
+              }
+            ]
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_42",
+              "value": {
+                "id": "dndnode_42",
+                "alias": "rename_reported_new_co_columns",
+                "type": "data-transform"
+              }
+            },
+            {
+              "title": "dndnode_43",
+              "value": {
+                "id": "dndnode_43",
+                "alias": "create_npi_offset_reported_new_co",
+                "type": "data-transform"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_45",
+        "type": "data-transform",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_45",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "create_pc2_offset_reported_new_co",
+            "description": "Create PC2 offset entry for reported New Co AP",
+            "sourceName": {
+              "id": "dndnode_44",
+              "alias": "union_reported_new_co_je_lines_1",
+              "type": "sql-query"
+            },
+            "columnMapping": [
+              {
+                "include": true,
+                "source": "*",
+                "target": "*",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "Amount",
+                "target": "Amount",
+                "dataType": "numeric",
+                "transform": "[Amount]*-1",
+                "existing": true
+              },
+              {
+                "include": true,
+                "source": "Profit Center",
+                "target": "Profit Center",
+                "dataType": "string",
+                "transform": "'PC2'",
+                "existing": true
+              }
+            ],
+            "validated": true
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_44",
+              "value": {
+                "id": "dndnode_44",
+                "alias": "union_reported_new_co_je_lines_1",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_46",
+        "type": "sql-query",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_46",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "union_reported_new_co_je_complete",
+            "description": "Complete reported New Co AP journal entry with all lines",
+            "queryText": "SELECT * FROM union_reported_new_co_je_lines_1 UNION ALL SELECT * FROM create_pc2_offset_reported_new_co",
+            "validated": true,
+            "cacheDF": null,
+            "dataFileLocation": null,
+            "sourceName": [
+              {
+                "alias": "union_reported_new_co_je_lines_1",
+                "type": "sql-query"
+              },
+              {
+                "alias": "create_pc2_offset_reported_new_co",
+                "type": "data-transform"
+              }
+            ]
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_44",
+              "value": {
+                "id": "dndnode_44",
+                "alias": "union_reported_new_co_je_lines_1",
+                "type": "sql-query"
+              }
+            },
+            {
+              "title": "dndnode_45",
+              "value": {
+                "id": "dndnode_45",
+                "alias": "create_pc2_offset_reported_new_co",
+                "type": "data-transform"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_47",
+        "type": "sql-query",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_47",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "union_all_journal_entries",
+            "description": "Union all journal entry lines from all three scenarios",
+            "queryText": "SELECT * FROM union_split_je_complete UNION ALL SELECT * FROM union_new_co_je_complete UNION ALL SELECT * FROM union_reported_new_co_je_complete",
+            "validated": true,
+            "cacheDF": null,
+            "dataFileLocation": null,
+            "sourceName": [
+              {
+                "alias": "union_split_je_complete",
+                "type": "sql-query"
+              },
+              {
+                "alias": "union_new_co_je_complete",
+                "type": "sql-query"
+              },
+              {
+                "alias": "union_reported_new_co_je_complete",
+                "type": "sql-query"
+              }
+            ]
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_29",
+              "value": {
+                "id": "dndnode_29",
+                "alias": "union_split_je_complete",
+                "type": "sql-query"
+              }
+            },
+            {
+              "title": "dndnode_38",
+              "value": {
+                "id": "dndnode_38",
+                "alias": "union_new_co_je_complete",
+                "type": "sql-query"
+              }
+            },
+            {
+              "title": "dndnode_46",
+              "value": {
+                "id": "dndnode_46",
+                "alias": "union_reported_new_co_je_complete",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_48",
+        "type": "sql-query",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_48",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "validate_je_balance",
+            "description": "Validate that sum of journal entries equals zero",
+            "queryText": "SELECT SUM([Amount]) AS [Sum_Amount] FROM union_all_journal_entries",
+            "validated": true,
+            "cacheDF": null,
+            "dataFileLocation": null,
+            "sourceName": [
+              {
+                "alias": "union_all_journal_entries",
+                "type": "sql-query"
+              }
+            ]
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_47",
+              "value": {
+                "id": "dndnode_47",
+                "alias": "union_all_journal_entries",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "dndnode_49",
+        "type": "output-file",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "initialized": false,
+        "data": {
+          "label": "dndnode_49",
+          "toolbarPosition": "top",
+          "height": 125,
+          "width": 125,
+          "props": {
+            "name": null,
+            "alias": "output_journal_entries",
+            "description": "Output journal entries to be sent to GL module (from Excel sheet: Sheet1)",
+            "dataBackbone": null,
+            "sourceName": [
+              {
+                "alias": "union_all_journal_entries",
+                "type": "sql-query"
+              }
+            ],
+            "fileType": "csv",
+            "fileDelimiter": null,
+            "fileTarget": "local",
+            "fileName": "Kinergy AP JE Output.csv",
+            "s3Credentials": null,
+            "s3BucketName": null,
+            "s3FilePath": null,
+            "validated": true,
+            "partitionKey": null,
+            "secondaryPartitionKeys": null,
+            "database": null,
+            "table": null,
+            "format": null
+          },
+          "inputNodes": [
+            {
+              "title": "dndnode_47",
+              "value": {
+                "id": "dndnode_47",
+                "alias": "union_all_journal_entries",
+                "type": "sql-query"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "vueflow__edge-dndnode_1-dndnode_2",
+        "type": "default",
+        "source": "dndnode_1",
+        "target": "dndnode_2",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_2-dndnode_3",
+        "type": "default",
+        "source": "dndnode_2",
+        "target": "dndnode_3",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_3-dndnode_4",
+        "type": "default",
+        "source": "dndnode_3",
+        "target": "dndnode_4",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_4-dndnode_5",
+        "type": "default",
+        "source": "dndnode_4",
+        "target": "dndnode_5",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_2-dndnode_5",
+        "type": "default",
+        "source": "dndnode_2",
+        "target": "dndnode_5",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_5-dndnode_6",
+        "type": "default",
+        "source": "dndnode_5",
+        "target": "dndnode_6",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_6-dndnode_7",
+        "type": "default",
+        "source": "dndnode_6",
+        "target": "dndnode_7",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_1-dndnode_9",
+        "type": "default",
+        "source": "dndnode_1",
+        "target": "dndnode_9",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_8-dndnode_9",
+        "type": "default",
+        "source": "dndnode_8",
+        "target": "dndnode_9",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_3-dndnode_10",
+        "type": "default",
+        "source": "dndnode_3",
+        "target": "dndnode_10",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_10-dndnode_11",
+        "type": "default",
+        "source": "dndnode_10",
+        "target": "dndnode_11",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_2-dndnode_11",
+        "type": "default",
+        "source": "dndnode_2",
+        "target": "dndnode_11",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_11-dndnode_12",
+        "type": "default",
+        "source": "dndnode_11",
+        "target": "dndnode_12",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_12-dndnode_13",
+        "type": "default",
+        "source": "dndnode_12",
+        "target": "dndnode_13",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_9-dndnode_15",
+        "type": "default",
+        "source": "dndnode_9",
+        "target": "dndnode_15",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_14-dndnode_15",
+        "type": "default",
+        "source": "dndnode_14",
+        "target": "dndnode_15",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_15-dndnode_16",
+        "type": "default",
+        "source": "dndnode_15",
+        "target": "dndnode_16",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_16-dndnode_17",
+        "type": "default",
+        "source": "dndnode_16",
+        "target": "dndnode_17",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_17-dndnode_18",
+        "type": "default",
+        "source": "dndnode_17",
+        "target": "dndnode_18",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_18-dndnode_19",
+        "type": "default",
+        "source": "dndnode_18",
+        "target": "dndnode_19",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_16-dndnode_20",
+        "type": "default",
+        "source": "dndnode_16",
+        "target": "dndnode_20",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_20-dndnode_21",
+        "type": "default",
+        "source": "dndnode_20",
+        "target": "dndnode_21",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_21-dndnode_22",
+        "type": "default",
+        "source": "dndnode_21",
+        "target": "dndnode_22",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_18-dndnode_23",
+        "type": "default",
+        "source": "dndnode_18",
+        "target": "dndnode_23",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_23-dndnode_24",
+        "type": "default",
+        "source": "dndnode_23",
+        "target": "dndnode_24",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_24-dndnode_25",
+        "type": "default",
+        "source": "dndnode_24",
+        "target": "dndnode_25",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_25-dndnode_26",
+        "type": "default",
+        "source": "dndnode_25",
+        "target": "dndnode_26",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_25-dndnode_27",
+        "type": "default",
+        "source": "dndnode_25",
+        "target": "dndnode_27",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_26-dndnode_27",
+        "type": "default",
+        "source": "dndnode_26",
+        "target": "dndnode_27",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_27-dndnode_28",
+        "type": "default",
+        "source": "dndnode_27",
+        "target": "dndnode_28",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_27-dndnode_29",
+        "type": "default",
+        "source": "dndnode_27",
+        "target": "dndnode_29",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_28-dndnode_29",
+        "type": "default",
+        "source": "dndnode_28",
+        "target": "dndnode_29",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_15-dndnode_30",
+        "type": "default",
+        "source": "dndnode_15",
+        "target": "dndnode_30",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_30-dndnode_31",
+        "type": "default",
+        "source": "dndnode_30",
+        "target": "dndnode_31",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_31-dndnode_32",
+        "type": "default",
+        "source": "dndnode_31",
+        "target": "dndnode_32",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_32-dndnode_33",
+        "type": "default",
+        "source": "dndnode_32",
+        "target": "dndnode_33",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_33-dndnode_34",
+        "type": "default",
+        "source": "dndnode_33",
+        "target": "dndnode_34",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_34-dndnode_35",
+        "type": "default",
+        "source": "dndnode_34",
+        "target": "dndnode_35",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_34-dndnode_36",
+        "type": "default",
+        "source": "dndnode_34",
+        "target": "dndnode_36",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_35-dndnode_36",
+        "type": "default",
+        "source": "dndnode_35",
+        "target": "dndnode_36",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_36-dndnode_37",
+        "type": "default",
+        "source": "dndnode_36",
+        "target": "dndnode_37",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_36-dndnode_38",
+        "type": "default",
+        "source": "dndnode_36",
+        "target": "dndnode_38",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_37-dndnode_38",
+        "type": "default",
+        "source": "dndnode_37",
+        "target": "dndnode_38",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_30-dndnode_39",
+        "type": "default",
+        "source": "dndnode_30",
+        "target": "dndnode_39",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_39-dndnode_40",
+        "type": "default",
+        "source": "dndnode_39",
+        "target": "dndnode_40",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_40-dndnode_41",
+        "type": "default",
+        "source": "dndnode_40",
+        "target": "dndnode_41",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_41-dndnode_42",
+        "type": "default",
+        "source": "dndnode_41",
+        "target": "dndnode_42",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_42-dndnode_43",
+        "type": "default",
+        "source": "dndnode_42",
+        "target": "dndnode_43",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_42-dndnode_44",
+        "type": "default",
+        "source": "dndnode_42",
+        "target": "dndnode_44",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_43-dndnode_44",
+        "type": "default",
+        "source": "dndnode_43",
+        "target": "dndnode_44",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_44-dndnode_45",
+        "type": "default",
+        "source": "dndnode_44",
+        "target": "dndnode_45",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_44-dndnode_46",
+        "type": "default",
+        "source": "dndnode_44",
+        "target": "dndnode_46",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_45-dndnode_46",
+        "type": "default",
+        "source": "dndnode_45",
+        "target": "dndnode_46",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_29-dndnode_47",
+        "type": "default",
+        "source": "dndnode_29",
+        "target": "dndnode_47",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_38-dndnode_47",
+        "type": "default",
+        "source": "dndnode_38",
+        "target": "dndnode_47",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_46-dndnode_47",
+        "type": "default",
+        "source": "dndnode_46",
+        "target": "dndnode_47",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_47-dndnode_48",
+        "type": "default",
+        "source": "dndnode_47",
+        "target": "dndnode_48",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      },
+      {
+        "id": "vueflow__edge-dndnode_47-dndnode_49",
+        "type": "default",
+        "source": "dndnode_47",
+        "target": "dndnode_49",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "label": ""
+      }
+    ],
+    "position": [
+      0,
+      0
+    ],
+    "zoom": 1,
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 0.5
+    }
+  }
+}

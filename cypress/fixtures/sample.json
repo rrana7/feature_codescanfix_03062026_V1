@@ -1,0 +1,3765 @@
+{
+  "name": "KYC Processing Flow",
+  "description": "Validate KYC data and then evaluate account eligibility",
+  "nodes": [
+    {
+      "id": "dndnode_1",
+      "type": "input-file",
+      "props": {
+        "name": null,
+        "alias": "kyc_personal",
+        "description": null,
+        "dataBackbone": null,
+        "fileType": "csv",
+        "fileDelimiter": null,
+        "fileHasHeaders": "yes",
+        "fileSource": "s3",
+        "fileName": null,
+        "fileData": null,
+        "s3Credentials": null,
+        "s3BucketName": "${s3_bucket_name}",
+        "s3FilePath": "${s3_prefix}/kyc_personal.csv",
+        "fileRowLimit": null,
+        "validated": true
+      }
+    },
+    {
+      "id": "dndnode_3",
+      "type": "input-file",
+      "props": {
+        "name": null,
+        "alias": "kyc_income",
+        "description": null,
+        "dataBackbone": null,
+        "fileType": "csv",
+        "fileDelimiter": null,
+        "fileHasHeaders": "yes",
+        "fileSource": "s3",
+        "fileName": null,
+        "fileData": null,
+        "s3Credentials": null,
+        "s3BucketName": "${s3_bucket_name}",
+        "s3FilePath": "${s3_prefix}/kyc_income.csv",
+        "fileRowLimit": null,
+        "validated": true
+      }
+    },
+    {
+      "id": "dndnode_5",
+      "type": "input-file",
+      "props": {
+        "name": null,
+        "alias": "kyc_account_request",
+        "description": null,
+        "dataBackbone": null,
+        "fileType": "csv",
+        "fileDelimiter": null,
+        "fileHasHeaders": "yes",
+        "fileSource": "s3",
+        "fileName": null,
+        "fileData": null,
+        "s3Credentials": null,
+        "s3BucketName": "${s3_bucket_name}",
+        "s3FilePath": "${s3_prefix}/account_request.csv",
+        "fileRowLimit": null,
+        "validated": true
+      }
+    },
+    {
+      "id": "dndnode_21",
+      "type": "data-transform",
+      "props": {
+        "name": null,
+        "alias": "cast_personal",
+        "description": null,
+        "sourceName": {
+          "id": "dndnode_1",
+          "alias": "kyc_personal",
+          "type": "input-file"
+        },
+        "columnMapping": [
+          {
+            "include": true,
+            "source": "customer_id",
+            "target": "customer_id",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "name",
+            "target": "name",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "date_of_birth",
+            "target": "date_of_birth",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "address",
+            "target": "address",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "id_number",
+            "target": "id_number",
+            "dataType": "numeric",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "credit_score",
+            "target": "credit_score",
+            "dataType": "numeric",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          }
+        ],
+        "validated": true
+      }
+    },
+    {
+      "id": "dndnode_22",
+      "type": "data-transform",
+      "props": {
+        "name": null,
+        "alias": "cast_income",
+        "description": null,
+        "sourceName": {
+          "id": "dndnode_3",
+          "alias": "kyc_income",
+          "type": "input-file"
+        },
+        "columnMapping": [
+          {
+            "include": true,
+            "source": "customer_id",
+            "target": "customer_id",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "annual_income",
+            "target": "annual_income",
+            "dataType": "numeric",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "employment_status",
+            "target": "employment_status",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "employer",
+            "target": "employer",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "years_employed",
+            "target": "years_employed",
+            "dataType": "numeric",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "industry",
+            "target": "industry",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "income_source",
+            "target": "income_source",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "employment_verified",
+            "target": "employment_verified",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          }
+        ],
+        "validated": true
+      }
+    },
+    {
+      "id": "dndnode_23",
+      "type": "data-transform",
+      "props": {
+        "name": null,
+        "alias": "cast_account_request",
+        "description": null,
+        "sourceName": {
+          "id": "dndnode_5",
+          "alias": "kyc_account_request",
+          "type": "input-file"
+        },
+        "columnMapping": [
+          {
+            "include": true,
+            "source": "customer_id",
+            "target": "customer_id",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "requested_account_type",
+            "target": "requested_account_type",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "initial_deposit",
+            "target": "initial_deposit",
+            "dataType": "numeric",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "purpose",
+            "target": "purpose",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "expected_monthly_transactions",
+            "target": "expected_monthly_transactions",
+            "dataType": "numeric",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "expected_monthly_volume",
+            "target": "expected_monthly_volume",
+            "dataType": "numeric",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "primary_funding_source",
+            "target": "primary_funding_source",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "joint_account",
+            "target": "joint_account",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          }
+        ],
+        "validated": true
+      }
+    },
+    {
+      "id": "dndnode_2",
+      "type": "decision-table",
+      "props": {
+        "name": null,
+        "alias": "dq_personal",
+        "description": null,
+        "processId": null,
+        "sourceName": {
+          "id": "dndnode_21",
+          "alias": "cast_personal",
+          "type": "data-transform"
+        },
+        "decisionTable": {
+          "name": "RG_PERSONAL",
+          "conditions": [
+            {
+              "entity": "cast_personal",
+              "attribute": "name"
+            },
+            {
+              "entity": "cast_personal",
+              "attribute": "credit_score"
+            },
+            {
+              "entity": "cast_personal",
+              "attribute": "date_of_birth"
+            },
+            {
+              "entity": "cast_personal",
+              "attribute": "address"
+            },
+            {
+              "entity": "cast_personal",
+              "attribute": "id_number"
+            }
+          ],
+          "actions": [
+            {
+              "entity": "cast_personal",
+              "attribute": "dq_check",
+              "dataType": "string",
+              "newAttribute": true
+            },
+            {
+              "entity": "cast_personal",
+              "attribute": "dq_check_comment",
+              "dataType": "string",
+              "newAttribute": true
+            }
+          ],
+          "rules": [
+            {
+              "name": "RULE_CHECK_NAME",
+              "conditions": [
+                {
+                  "operator": "is",
+                  "value": "''"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Name is required'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_CHECK_FICO_1",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is less than",
+                  "value": "350"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Credit score must be between 350 and 850'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_CHECK_FICO_2",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is more than",
+                  "value": "850"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Credit score must be between 350 and 850'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_CHECK_DOB",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is",
+                  "value": "''"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Date of birth is required'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_CHECK_ADDRESS",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is",
+                  "value": "''"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Address is required'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_CHECK_ID",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is",
+                  "value": "''"
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'ID number is required'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_PASS",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'PASS'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "''"
+                }
+              ],
+              "comments": ""
+            }
+          ]
+        },
+        "dataModelAttributes": [
+          {
+            "name": "[cast_personal.customer_id]",
+            "value": {
+              "entity": "cast_personal",
+              "attribute": "customer_id"
+            }
+          },
+          {
+            "name": "[cast_personal.name]",
+            "value": {
+              "entity": "cast_personal",
+              "attribute": "name"
+            }
+          },
+          {
+            "name": "[cast_personal.date_of_birth]",
+            "value": {
+              "entity": "cast_personal",
+              "attribute": "date_of_birth"
+            }
+          },
+          {
+            "name": "[cast_personal.address]",
+            "value": {
+              "entity": "cast_personal",
+              "attribute": "address"
+            }
+          },
+          {
+            "name": "[cast_personal.id_number]",
+            "value": {
+              "entity": "cast_personal",
+              "attribute": "id_number"
+            }
+          },
+          {
+            "name": "[cast_personal.credit_score]",
+            "value": {
+              "entity": "cast_personal",
+              "attribute": "credit_score"
+            }
+          }
+        ],
+        "validated": true
+      }
+    },
+    {
+      "id": "dndnode_4",
+      "type": "decision-table",
+      "props": {
+        "name": null,
+        "alias": "dq_income",
+        "description": null,
+        "processId": null,
+        "sourceName": {
+          "id": "dndnode_22",
+          "alias": "cast_income",
+          "type": "data-transform"
+        },
+        "decisionTable": {
+          "name": "RG_DQ_INCOME",
+          "conditions": [
+            {
+              "entity": "cast_income",
+              "attribute": "annual_income"
+            },
+            {
+              "entity": "cast_income",
+              "attribute": "employment_status"
+            },
+            {
+              "entity": "cast_income",
+              "attribute": "employer"
+            },
+            {
+              "entity": "cast_income",
+              "attribute": "years_employed"
+            },
+            {
+              "entity": "cast_income",
+              "attribute": "industry"
+            },
+            {
+              "entity": "cast_income",
+              "attribute": "income_source"
+            },
+            {
+              "entity": "cast_income",
+              "attribute": "employment_verified"
+            }
+          ],
+          "actions": [
+            {
+              "entity": "cast_income",
+              "attribute": "dq_check",
+              "dataType": "string",
+              "newAttribute": true
+            },
+            {
+              "entity": "cast_income",
+              "attribute": "dq_check_comment",
+              "dataType": "string",
+              "newAttribute": true
+            }
+          ],
+          "rules": [
+            {
+              "name": "RULE_INCOME_1",
+              "conditions": [
+                {
+                  "operator": "is",
+                  "value": "''"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Income is required'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_INCOME_2",
+              "conditions": [
+                {
+                  "operator": "is less than equal to",
+                  "value": "0"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Income must be greater than 0'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_EMP_STATUS_1",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is not in",
+                  "value": "'Employed', 'Self-Employed', 'Unemployed'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Employment status in invalid'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_EMP",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is not in",
+                  "value": "'Employed', 'Self-Employed'"
+                },
+                {
+                  "operator": "is",
+                  "value": "''"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Employer is required'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_YEARS_EMP_1",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is not in",
+                  "value": "'Employed', 'Self-Employed'"
+                },
+                {
+                  "operator": null,
+                  "value": ""
+                },
+                {
+                  "operator": "is",
+                  "value": "''"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Years of employment is required'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_YEARS_EMP_2",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is not in",
+                  "value": "'Employed', 'Self-Employed'"
+                },
+                {
+                  "operator": "is less than",
+                  "value": "0"
+                },
+                {
+                  "operator": "is",
+                  "value": "''"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Years of employment must be greater than 0'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_INDUSTRY",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is",
+                  "value": "''"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Industry is required'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_INCOME_SRC",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is",
+                  "value": "''"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Income source is required'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_EMP_VERIFIED",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is",
+                  "value": "''"
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Employment verification is required'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_PASS",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'PASS'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "''"
+                }
+              ],
+              "comments": ""
+            }
+          ]
+        },
+        "dataModelAttributes": [
+          {
+            "name": "[kyc_income.customer_id]",
+            "value": {
+              "entity": "cast_income",
+              "attribute": "customer_id"
+            }
+          },
+          {
+            "name": "[kyc_income.annual_income]",
+            "value": {
+              "entity": "cast_income",
+              "attribute": "annual_income"
+            }
+          },
+          {
+            "name": "[kyc_income.employment_status]",
+            "value": {
+              "entity": "cast_income",
+              "attribute": "employment_status"
+            }
+          },
+          {
+            "name": "[kyc_income.employer]",
+            "value": {
+              "entity": "cast_income",
+              "attribute": "employer"
+            }
+          },
+          {
+            "name": "[kyc_income.years_employed]",
+            "value": {
+              "entity": "cast_income",
+              "attribute": "years_employed"
+            }
+          },
+          {
+            "name": "[kyc_income.industry]",
+            "value": {
+              "entity": "cast_income",
+              "attribute": "industry"
+            }
+          },
+          {
+            "name": "[kyc_income.income_source]",
+            "value": {
+              "entity": "cast_income",
+              "attribute": "income_source"
+            }
+          },
+          {
+            "name": "[kyc_income.employment_verified]",
+            "value": {
+              "entity": "cast_income",
+              "attribute": "employment_verified"
+            }
+          }
+        ],
+        "validated": true
+      }
+    },
+    {
+      "id": "dndnode_6",
+      "type": "decision-table",
+      "props": {
+        "name": null,
+        "alias": "dq_account_request",
+        "description": null,
+        "processId": null,
+        "sourceName": {
+          "id": "dndnode_23",
+          "alias": "cast_account_request",
+          "type": "data-transform"
+        },
+        "decisionTable": {
+          "name": "RG_ACCT_REQ",
+          "conditions": [
+            {
+              "entity": "cast_account_request",
+              "attribute": "requested_account_type"
+            },
+            {
+              "entity": "cast_account_request",
+              "attribute": "initial_deposit"
+            },
+            {
+              "entity": "cast_account_request",
+              "attribute": "purpose"
+            },
+            {
+              "entity": "cast_account_request",
+              "attribute": "expected_monthly_transactions"
+            },
+            {
+              "entity": "cast_account_request",
+              "attribute": "expected_monthly_volume"
+            },
+            {
+              "entity": "cast_account_request",
+              "attribute": "primary_funding_source"
+            },
+            {
+              "entity": "cast_account_request",
+              "attribute": "joint_account"
+            }
+          ],
+          "actions": [
+            {
+              "entity": "cast_account_request",
+              "attribute": "dq_check",
+              "dataType": "string",
+              "newAttribute": true
+            },
+            {
+              "entity": "cast_account_request",
+              "attribute": "dq_check_comment",
+              "dataType": "string",
+              "newAttribute": true
+            }
+          ],
+          "rules": [
+            {
+              "name": "RULE_ACCT_TYP",
+              "conditions": [
+                {
+                  "operator": "is not in",
+                  "value": "'basic_checking','basic_savings','premium_checking','investment_account','private_banking'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Account type is invalid'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_INIT_DEP_1",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is",
+                  "value": "''"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Initial deposit is required'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_INIT_DEP_2",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is less than equal to",
+                  "value": "0"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Initial deposit is invalid'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_PURP",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": null,
+                  "value": ""
+                },
+                {
+                  "operator": "is in",
+                  "value": "'','Unknown'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Purpose is invalid'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_MON_TRANS",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": null,
+                  "value": ""
+                },
+                {
+                  "operator": null,
+                  "value": ""
+                },
+                {
+                  "operator": "is",
+                  "value": "''"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Expected monthly transactions is required'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_MON_VOLUME_1",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": null,
+                  "value": ""
+                },
+                {
+                  "operator": null,
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is",
+                  "value": "''"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Expected monthly volume is required'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_MON_VOLUME_2",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": null,
+                  "value": ""
+                },
+                {
+                  "operator": null,
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is less than equal to",
+                  "value": "0"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Expected monthly volume is invalid'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_FUND_SRC",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": null,
+                  "value": ""
+                },
+                {
+                  "operator": null,
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is",
+                  "value": "''"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Primary funding source is required'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_JOINT_ACCT",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": null,
+                  "value": ""
+                },
+                {
+                  "operator": null,
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is not in",
+                  "value": "'N','Y'"
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Joint account is invalid'"
+                }
+              ],
+              "comments": ""
+            },
+            {
+              "name": "RULE_PASS",
+              "conditions": [
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'PASS'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "''"
+                }
+              ],
+              "comments": ""
+            }
+          ]
+        },
+        "dataModelAttributes": [
+          {
+            "name": "[kyc_account_request.customer_id]",
+            "value": {
+              "entity": "cast_account_request",
+              "attribute": "customer_id"
+            }
+          },
+          {
+            "name": "[kyc_account_request.requested_account_type]",
+            "value": {
+              "entity": "cast_account_request",
+              "attribute": "requested_account_type"
+            }
+          },
+          {
+            "name": "[kyc_account_request.initial_deposit]",
+            "value": {
+              "entity": "cast_account_request",
+              "attribute": "initial_deposit"
+            }
+          },
+          {
+            "name": "[kyc_account_request.purpose]",
+            "value": {
+              "entity": "cast_account_request",
+              "attribute": "purpose"
+            }
+          },
+          {
+            "name": "[kyc_account_request.expected_monthly_transactions]",
+            "value": {
+              "entity": "cast_account_request",
+              "attribute": "expected_monthly_transactions"
+            }
+          },
+          {
+            "name": "[kyc_account_request.expected_monthly_volume]",
+            "value": {
+              "entity": "cast_account_request",
+              "attribute": "expected_monthly_volume"
+            }
+          },
+          {
+            "name": "[kyc_account_request.primary_funding_source]",
+            "value": {
+              "entity": "cast_account_request",
+              "attribute": "primary_funding_source"
+            }
+          },
+          {
+            "name": "[kyc_account_request.joint_account]",
+            "value": {
+              "entity": "cast_account_request",
+              "attribute": "joint_account"
+            }
+          }
+        ],
+        "validated": true
+      }
+    },
+    {
+      "id": "dndnode_7",
+      "type": "sql-query",
+      "props": {
+        "name": null,
+        "alias": "join_kyc",
+        "description": null,
+        "queryText": "SELECT \n    p.customer_id,\n    p.name,\n    p.date_of_birth,\n    p.address,\n    p.id_number,\n    p.credit_score,\n    i.annual_income,\n    i.employment_status,\n    i.employer,\n    i.years_employed,\n    i.industry,\n    i.income_source,\n    i.employment_verified,\n    a.requested_account_type,\n    a.initial_deposit,\n    a.purpose,\n    a.expected_monthly_transactions,\n    a.expected_monthly_volume,\n    a.primary_funding_source,\n    a.joint_account,\n    CASE \n        WHEN p.dq_check = 'FAIL' OR i.dq_check = 'FAIL' OR a.dq_check = 'FAIL' \n        THEN 'FAIL' \n        ELSE 'PASS' \n    END as dq_check,\n    COALESCE(\n        NULLIF(p.dq_check_comment, ''),\n        NULLIF(i.dq_check_comment, ''),\n        NULLIF(a.dq_check_comment, '')\n    ) as dq_check_comment\nFROM \n    dq_personal p\n    JOIN dq_income i ON p.customer_id = i.customer_id\n    JOIN dq_account_request a ON p.customer_id = a.customer_id\nORDER BY \n    p.customer_id;\n",
+        "validated": true
+      }
+    },
+    {
+      "id": "dndnode_12",
+      "type": "decision-table",
+      "props": {
+        "name": null,
+        "alias": "check_eligibility",
+        "description": "",
+        "processId": null,
+        "sourceName": {
+          "id": "dndnode_7",
+          "alias": "join_kyc",
+          "type": "sql-query"
+        },
+        "decisionTable": {
+          "name": "RG_ELIGIBILITY",
+          "conditions": [
+            {
+              "entity": "join_kyc",
+              "attribute": "dq_check"
+            },
+            {
+              "entity": "join_kyc",
+              "attribute": "requested_account_type"
+            },
+            {
+              "entity": "join_kyc",
+              "attribute": "credit_score"
+            },
+            {
+              "entity": "join_kyc",
+              "attribute": "initial_deposit"
+            },
+            {
+              "entity": "join_kyc",
+              "attribute": "annual_income"
+            },
+            {
+              "entity": "join_kyc",
+              "attribute": "employment_status"
+            },
+            {
+              "entity": "join_kyc",
+              "attribute": "years_employed"
+            }
+          ],
+          "actions": [
+            {
+              "entity": "check_eligibility",
+              "attribute": "eligibility_status",
+              "dataType": "string",
+              "newAttribute": true
+            },
+            {
+              "entity": "check_eligibility",
+              "attribute": "eligibility_reason",
+              "dataType": "string",
+              "newAttribute": true
+            }
+          ],
+          "rules": [
+            {
+              "name": "RULE_DQ_FAIL",
+              "conditions": [
+                {
+                  "operator": "is",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "[join_kyc.dq_check_comment]"
+                }
+              ]
+            },
+            {
+              "name": "RULE_BASIC_CHECKING_CREDIT",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'basic_checking'"
+                },
+                {
+                  "operator": "is less than",
+                  "value": "500"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet basic checking credit score requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_BASIC_CHECKING_DEPOSIT",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'basic_checking'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is less than",
+                  "value": "500"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet basic checking deposit requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_BASIC_SAVINGS_CREDIT",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'basic_savings'"
+                },
+                {
+                  "operator": "is less than",
+                  "value": "500"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet basic savings credit score requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_BASIC_SAVINGS_DEPOSIT",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'basic_savings'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is less than",
+                  "value": "1000"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet basic savings deposit requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_BASIC_SAVINGS_INCOME",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'basic_savings'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is less than",
+                  "value": "20000"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet basic savings income requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_PREMIUM_CHECKING_CREDIT",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'premium_checking'"
+                },
+                {
+                  "operator": "is less than",
+                  "value": "650"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet premium checking credit score requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_PREMIUM_CHECKING_DEPOSIT",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'premium_checking'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is less than",
+                  "value": "5000"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet premium checking deposit requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_PREMIUM_CHECKING_INCOME",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'premium_checking'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is less than",
+                  "value": "50000"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet premium checking income requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_PREMIUM_CHECKING_EMPLOYMENT",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'premium_checking'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is not in",
+                  "value": "'Employed','Self-Employed'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet premium checking employment requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_PREMIUM_CHECKING_YEARS",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'premium_checking'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is less than",
+                  "value": "2"
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet premium checking years employed requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_INVESTMENT_CREDIT",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'investment_account'"
+                },
+                {
+                  "operator": "is less than",
+                  "value": "700"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet investment account credit score requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_INVESTMENT_DEPOSIT",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'investment_account'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is less than",
+                  "value": "25000"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet investment account deposit requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_INVESTMENT_INCOME",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'investment_account'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is less than",
+                  "value": "100000"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet investment account income requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_INVESTMENT_EMPLOYMENT",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'investment_account'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is not in",
+                  "value": "'Employed','Self-Employed'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet investment account employment requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_INVESTMENT_YEARS",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'investment_account'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is less than",
+                  "value": "3"
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet investment account years employed requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_PRIVATE_BANKING_CREDIT",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'private_banking'"
+                },
+                {
+                  "operator": "is less than",
+                  "value": "750"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet private banking credit score requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_PRIVATE_BANKING_DEPOSIT",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'private_banking'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is less than",
+                  "value": "100000"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet private banking deposit requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_PRIVATE_BANKING_INCOME",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'private_banking'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is less than",
+                  "value": "250000"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet private banking income requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_PRIVATE_BANKING_EMPLOYMENT",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'private_banking'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is not in",
+                  "value": "'Employed','Self-Employed'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet private banking employment requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_PRIVATE_BANKING_YEARS",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "is",
+                  "value": "'private_banking'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "is less than",
+                  "value": "5"
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'INELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "'Does not meet private banking years employed requirement'"
+                }
+              ]
+            },
+            {
+              "name": "RULE_ELIGIBLE_DEFAULT",
+              "conditions": [
+                {
+                  "operator": "is not",
+                  "value": "'FAIL'"
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                },
+                {
+                  "operator": "",
+                  "value": ""
+                }
+              ],
+              "actions": [
+                {
+                  "operator": "set to",
+                  "value": "'ELIGIBLE'"
+                },
+                {
+                  "operator": "set to",
+                  "value": "''"
+                }
+              ]
+            }
+          ]
+        },
+        "dataModelAttributes": [
+          {
+            "name": "[join_kyc.customer_id]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "customer_id"
+            }
+          },
+          {
+            "name": "[join_kyc.name]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "name"
+            }
+          },
+          {
+            "name": "[join_kyc.date_of_birth]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "date_of_birth"
+            }
+          },
+          {
+            "name": "[join_kyc.address]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "address"
+            }
+          },
+          {
+            "name": "[join_kyc.id_number]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "id_number"
+            }
+          },
+          {
+            "name": "[join_kyc.credit_score]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "credit_score"
+            }
+          },
+          {
+            "name": "[join_kyc.annual_income]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "annual_income"
+            }
+          },
+          {
+            "name": "[join_kyc.employment_status]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "employment_status"
+            }
+          },
+          {
+            "name": "[join_kyc.employer]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "employer"
+            }
+          },
+          {
+            "name": "[join_kyc.years_employed]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "years_employed"
+            }
+          },
+          {
+            "name": "[join_kyc.industry]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "industry"
+            }
+          },
+          {
+            "name": "[join_kyc.income_source]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "income_source"
+            }
+          },
+          {
+            "name": "[join_kyc.employment_verified]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "employment_verified"
+            }
+          },
+          {
+            "name": "[join_kyc.requested_account_type]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "requested_account_type"
+            }
+          },
+          {
+            "name": "[join_kyc.initial_deposit]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "initial_deposit"
+            }
+          },
+          {
+            "name": "[join_kyc.purpose]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "purpose"
+            }
+          },
+          {
+            "name": "[join_kyc.expected_monthly_transactions]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "expected_monthly_transactions"
+            }
+          },
+          {
+            "name": "[join_kyc.expected_monthly_volume]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "expected_monthly_volume"
+            }
+          },
+          {
+            "name": "[join_kyc.primary_funding_source]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "primary_funding_source"
+            }
+          },
+          {
+            "name": "[join_kyc.joint_account]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "joint_account"
+            }
+          },
+          {
+            "name": "[join_kyc.dq_check]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "dq_check"
+            }
+          },
+          {
+            "name": "[join_kyc.dq_check_comment]",
+            "value": {
+              "entity": "join_kyc",
+              "attribute": "dq_check_comment"
+            }
+          }
+        ],
+        "validated": true
+      }
+    },
+    {
+      "id": "dndnode_14",
+      "type": "data-filter",
+      "props": {
+        "name": null,
+        "alias": "filter_eligible",
+        "description": null,
+        "sourceName": {
+          "id": "dndnode_12",
+          "alias": "check_eligibility",
+          "type": "decision-table"
+        },
+        "attribute": {
+          "entity": "check_eligibility",
+          "attribute": "eligibility_status"
+        },
+        "operator": "is",
+        "expression": "'ELIGIBLE'",
+        "dataModelAttributes": [
+          {
+            "name": "[check_eligibility.customer_id]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "customer_id"
+            }
+          },
+          {
+            "name": "[check_eligibility.name]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "name"
+            }
+          },
+          {
+            "name": "[check_eligibility.date_of_birth]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "date_of_birth"
+            }
+          },
+          {
+            "name": "[check_eligibility.address]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "address"
+            }
+          },
+          {
+            "name": "[check_eligibility.id_number]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "id_number"
+            }
+          },
+          {
+            "name": "[check_eligibility.credit_score]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "credit_score"
+            }
+          },
+          {
+            "name": "[check_eligibility.annual_income]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "annual_income"
+            }
+          },
+          {
+            "name": "[check_eligibility.employment_status]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "employment_status"
+            }
+          },
+          {
+            "name": "[check_eligibility.employer]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "employer"
+            }
+          },
+          {
+            "name": "[check_eligibility.years_employed]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "years_employed"
+            }
+          },
+          {
+            "name": "[check_eligibility.industry]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "industry"
+            }
+          },
+          {
+            "name": "[check_eligibility.income_source]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "income_source"
+            }
+          },
+          {
+            "name": "[check_eligibility.employment_verified]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "employment_verified"
+            }
+          },
+          {
+            "name": "[check_eligibility.requested_account_type]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "requested_account_type"
+            }
+          },
+          {
+            "name": "[check_eligibility.initial_deposit]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "initial_deposit"
+            }
+          },
+          {
+            "name": "[check_eligibility.purpose]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "purpose"
+            }
+          },
+          {
+            "name": "[check_eligibility.expected_monthly_transactions]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "expected_monthly_transactions"
+            }
+          },
+          {
+            "name": "[check_eligibility.expected_monthly_volume]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "expected_monthly_volume"
+            }
+          },
+          {
+            "name": "[check_eligibility.primary_funding_source]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "primary_funding_source"
+            }
+          },
+          {
+            "name": "[check_eligibility.joint_account]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "joint_account"
+            }
+          },
+          {
+            "name": "[check_eligibility.dq_check]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "dq_check"
+            }
+          },
+          {
+            "name": "[check_eligibility.dq_check_comment]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "dq_check_comment"
+            }
+          },
+          {
+            "name": "[check_eligibility.eligibility_status]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "eligibility_status"
+            }
+          },
+          {
+            "name": "[check_eligibility.eligibility_reason]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "eligibility_reason"
+            }
+          }
+        ],
+        "validated": true
+      }
+    },
+    {
+      "id": "dndnode_15",
+      "type": "data-filter",
+      "props": {
+        "name": null,
+        "alias": "filter_ineligible",
+        "description": null,
+        "sourceName": {
+          "id": "dndnode_12",
+          "alias": "check_eligibility",
+          "type": "decision-table"
+        },
+        "attribute": {
+          "entity": "check_eligibility",
+          "attribute": "eligibility_status"
+        },
+        "operator": "is",
+        "expression": "'INELIGIBLE'",
+        "dataModelAttributes": [
+          {
+            "name": "[check_eligibility.customer_id]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "customer_id"
+            }
+          },
+          {
+            "name": "[check_eligibility.name]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "name"
+            }
+          },
+          {
+            "name": "[check_eligibility.date_of_birth]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "date_of_birth"
+            }
+          },
+          {
+            "name": "[check_eligibility.address]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "address"
+            }
+          },
+          {
+            "name": "[check_eligibility.id_number]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "id_number"
+            }
+          },
+          {
+            "name": "[check_eligibility.credit_score]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "credit_score"
+            }
+          },
+          {
+            "name": "[check_eligibility.annual_income]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "annual_income"
+            }
+          },
+          {
+            "name": "[check_eligibility.employment_status]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "employment_status"
+            }
+          },
+          {
+            "name": "[check_eligibility.employer]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "employer"
+            }
+          },
+          {
+            "name": "[check_eligibility.years_employed]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "years_employed"
+            }
+          },
+          {
+            "name": "[check_eligibility.industry]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "industry"
+            }
+          },
+          {
+            "name": "[check_eligibility.income_source]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "income_source"
+            }
+          },
+          {
+            "name": "[check_eligibility.employment_verified]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "employment_verified"
+            }
+          },
+          {
+            "name": "[check_eligibility.requested_account_type]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "requested_account_type"
+            }
+          },
+          {
+            "name": "[check_eligibility.initial_deposit]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "initial_deposit"
+            }
+          },
+          {
+            "name": "[check_eligibility.purpose]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "purpose"
+            }
+          },
+          {
+            "name": "[check_eligibility.expected_monthly_transactions]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "expected_monthly_transactions"
+            }
+          },
+          {
+            "name": "[check_eligibility.expected_monthly_volume]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "expected_monthly_volume"
+            }
+          },
+          {
+            "name": "[check_eligibility.primary_funding_source]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "primary_funding_source"
+            }
+          },
+          {
+            "name": "[check_eligibility.joint_account]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "joint_account"
+            }
+          },
+          {
+            "name": "[check_eligibility.dq_check]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "dq_check"
+            }
+          },
+          {
+            "name": "[check_eligibility.dq_check_comment]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "dq_check_comment"
+            }
+          },
+          {
+            "name": "[check_eligibility.eligibility_status]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "eligibility_status"
+            }
+          },
+          {
+            "name": "[check_eligibility.eligibility_reason]",
+            "value": {
+              "entity": "check_eligibility",
+              "attribute": "eligibility_reason"
+            }
+          }
+        ],
+        "validated": true
+      }
+    },
+    {
+      "id": "dndnode_17",
+      "type": "data-transform",
+      "props": {
+        "name": null,
+        "alias": "select_eligible",
+        "description": null,
+        "sourceName": {
+          "id": "dndnode_14",
+          "alias": "filter_eligible",
+          "type": "data-filter"
+        },
+        "columnMapping": [
+          {
+            "include": true,
+            "source": "customer_id",
+            "target": "customer_id",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "name",
+            "target": "name",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "date_of_birth",
+            "target": "date_of_birth",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "address",
+            "target": "address",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "id_number",
+            "target": "id_number",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "credit_score",
+            "target": "credit_score",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "annual_income",
+            "target": "annual_income",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "employment_status",
+            "target": "employment_status",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "employer",
+            "target": "employer",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "years_employed",
+            "target": "years_employed",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "industry",
+            "target": "industry",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "income_source",
+            "target": "income_source",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "employment_verified",
+            "target": "employment_verified",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "requested_account_type",
+            "target": "requested_account_type",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "initial_deposit",
+            "target": "initial_deposit",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "purpose",
+            "target": "purpose",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "expected_monthly_transactions",
+            "target": "expected_monthly_transactions",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "expected_monthly_volume",
+            "target": "expected_monthly_volume",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "primary_funding_source",
+            "target": "primary_funding_source",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": true,
+            "source": "joint_account",
+            "target": "joint_account",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": false,
+            "source": "dq_check",
+            "target": "dq_check",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": false,
+            "source": "dq_check_comment",
+            "target": "dq_check_comment",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": false,
+            "source": "eligibility_status",
+            "target": "eligibility_status",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          },
+          {
+            "include": false,
+            "source": "eligibility_reason",
+            "target": "eligibility_reason",
+            "dataType": "string",
+            "dataLength": "",
+            "dataPrecision": "",
+            "transform": "",
+            "existing": true
+          }
+        ],
+        "validated": true
+      }
+    },
+    {
+      "id": "dndnode_16",
+      "type": "output-database",
+      "props": {
+        "name": null,
+        "alias": "output_ineligible",
+        "description": null,
+        "dataBackbone": null,
+        "sourceName": {
+          "id": "dndnode_15",
+          "alias": "filter_ineligible",
+          "type": "data-filter"
+        },
+        "targetTable": "kyc_ineligible",
+        "truncate": true,
+        "client": "sqlite3",
+        "connection": "SQLite - KYC",
+        "validated": true
+      }
+    },
+    {
+      "id": "dndnode_19",
+      "type": "output-file",
+      "props": {
+        "name": null,
+        "alias": "triage_ineligible",
+        "description": null,
+        "dataBackbone": null,
+        "sourceName": {
+          "id": "dndnode_15",
+          "alias": "filter_ineligible",
+          "type": "data-filter"
+        },
+        "fileType": "csv",
+        "fileDelimiter": null,
+        "fileTarget": "s3",
+        "fileName": "triage_ineligible.csv",
+        "s3Credentials": null,
+        "s3BucketName": "${s3_bucket_name}",
+        "s3FilePath": "${s3_prefix}",
+        "validated": true
+      }
+    },
+    {
+      "id": "dndnode_18",
+      "type": "output-database",
+      "props": {
+        "name": null,
+        "alias": "output_eligible",
+        "description": null,
+        "dataBackbone": null,
+        "sourceName": {
+          "id": "dndnode_17",
+          "alias": "select_eligible",
+          "type": "data-transform"
+        },
+        "targetTable": "kyc_eligible",
+        "truncate": true,
+        "client": "sqlite3",
+        "connection": "SQLite - KYC",
+        "validated": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "dndnode_2",
+      "target": "dndnode_7"
+    },
+    {
+      "source": "dndnode_4",
+      "target": "dndnode_7"
+    },
+    {
+      "source": "dndnode_6",
+      "target": "dndnode_7"
+    },
+    {
+      "source": "dndnode_7",
+      "target": "dndnode_12"
+    },
+    {
+      "source": "dndnode_12",
+      "target": "dndnode_14"
+    },
+    {
+      "source": "dndnode_12",
+      "target": "dndnode_15"
+    },
+    {
+      "source": "dndnode_15",
+      "target": "dndnode_16"
+    },
+    {
+      "source": "dndnode_14",
+      "target": "dndnode_17"
+    },
+    {
+      "source": "dndnode_17",
+      "target": "dndnode_18"
+    },
+    {
+      "source": "dndnode_15",
+      "target": "dndnode_19"
+    },
+    {
+      "source": "dndnode_1",
+      "target": "dndnode_21"
+    },
+    {
+      "source": "dndnode_21",
+      "target": "dndnode_2"
+    },
+    {
+      "source": "dndnode_3",
+      "target": "dndnode_22"
+    },
+    {
+      "source": "dndnode_22",
+      "target": "dndnode_4"
+    },
+    {
+      "source": "dndnode_5",
+      "target": "dndnode_23"
+    },
+    {
+      "source": "dndnode_23",
+      "target": "dndnode_6"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# Microsoft Fabric Spark Notebook Deployment
+# This template is for documentation - Fabric notebooks are deployed via Fabric workspace
+
+Parameters:
+  FabricWorkspaceId:
+    Type: String
+    Description: Fabric workspace ID
+  FabricLakehouseId:
+    Type: String
+    Description: Fabric lakehouse ID
+  
+Resources:
+  # Fabric Spark notebook is deployed through Fabric workspace UI or API
+  # The notebook file is: src/fabric/spark_sql_notebook.py
+  # Configuration is managed through environment variables
+  
+  SparkNotebook:
+    Type: Comment
+    Properties:
+      Name: fabric-spark-sql-processor
+      Description: PySpark notebook for processing data flow nodes
+      Runtime: Spark 3.4+
+      Location: src/fabric/spark_sql_notebook.py
+      
+Outputs:
+  NotebookName:
+    Description: Fabric Spark Notebook Name
+    Value: fabric-spark-sql-processor

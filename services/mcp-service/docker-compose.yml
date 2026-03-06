@@ -1,0 +1,24 @@
+# MCP Service — local development
+# Runs the MCP service container (mcp-server-fetch + sec-edgar-mcp) for local dev.
+#
+# Usage:
+#   cd services/mcp-service
+#   docker compose up --build
+#
+# The main app expects MCP_SERVICE_HOST=localhost (set in your .env).
+
+services:
+  mcp-service:
+    build: .
+    ports:
+      - "3001:3001"   # mcp-server-fetch (Streamable HTTP)
+      - "3002:3002"   # sec-edgar-mcp   (Streamable HTTP)
+      - "3000:3000"   # health check
+    environment:
+      - SEC_EDGAR_USER_AGENT=Blaze Platform (blaze@example.com)
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3000/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3

@@ -1,0 +1,65 @@
+{
+  "batchID": "TM-2026-06-11-13-00-00-00",
+  "outputPath": "output-files",
+  "s3Path": "s3://kpmg-low-code/demos/sparkIntegration",
+  "payload": [{
+      "dataframe": "loanapplications",
+      "nodeType": "input-file",
+      "validated": true,
+      "filePath": "s3://kpmg-low-code/demos/talend-demo/input-files/parquet/LoanApplications.parquet",
+      "fileType": "parquet",
+      "fileHasHeaders": "yes"
+    },
+    {
+      "dataframe": "loanpayments",
+      "nodeType": "input-file",
+      "validated": true,
+      "filePath": "s3://kpmg-low-code/demos/talend-demo/input-files/parquet/LoanPayments.parquet",
+      "fileType": "parquet"
+    },
+    {
+      "dataframe": "customers",
+      "nodeType": "input-file",
+      "validated": true,
+      "filePath": "s3://kpmg-low-code/demos/talend-demo/input-files/csv/Customers.csv",
+      "fileType": "csv",
+      "fileHasHeaders": "yes"
+    },
+    {
+      "dataframe": "loantypes",
+      "nodeType": "input-file",
+      "validated": true,
+      "filePath": "s3://kpmg-low-code/demos/talend-demo/input-files/csv/LoanTypes.csv",
+      "fileType": "csv",
+      "fileHasHeaders": "yes"
+    },
+    {
+      "dataframe": "calculateoutstandingbalance",
+      "nodeType": "sql-query",
+      "validated": true,
+      "queryText": "SELECT la.application_id, c.customer_id, c.name AS borrower_name, lt.loan_type, lt.interest_rate, CAST(la.initial_amount AS DECIMAL) AS initial_amount, CAST(lp.total_payments AS DECIMAL) AS total_payments, CAST(la.initial_amount AS DECIMAL) - CAST(lp.total_payments AS DECIMAL) AS outstanding_balance FROM loanapplications la JOIN customers c ON la.customer_id = c.customer_id LEFT JOIN ( SELECT application_id, SUM(amount) AS total_payments FROM (select application_id, CAST(amount as INTEGER) as amount FROM loanpayments) x GROUP BY application_id ) lp ON la.application_id = lp.application_id JOIN loantypes lt ON la.loan_type_id = lt.loan_type_id;"
+    },
+    {
+      "dataframe": "highriskloans",
+      "nodeType": "sql-query",
+      "validated": true,
+      "queryText": "SELECT application_id, borrower_name, initial_amount, outstanding_balance, loan_type, interest_rate FROM ( SELECT application_id, borrower_name, initial_amount, outstanding_balance, loan_type, interest_rate FROM calculateoutstandingbalance ) AS calculated_balances WHERE interest_rate > 0.08 OR outstanding_balance > initial_amount * 0.7"
+    },
+    {
+      "dataframe": "processedloans",
+      "srcDataframe": "calculateoutstandingbalance",
+      "nodeType": "output-file",
+      "validated": true,
+      "filePath": "s3://kpmg-low-code/demos/talend-demo/output-files2/parquet/processedLoans.parquet",
+      "fileType": "parquet"
+    },
+    {
+      "dataframe": "highriskloansoutput",
+      "srcDataframe": "highriskloans",
+      "nodeType": "output-file",
+      "validated": true,
+      "filePath": "s3://kpmg-low-code/demos/talend-demo/output-files2/parquet/highRiskLoans.parquet",
+      "fileType": "parquet"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+#!/bin/bash
+
+# Set environment variables
+SPARK_HOME=${SPARK_HOME:-/opt/spark}
+JAVA_HOME=${JAVA_HOME:-/opt/java/openjdk}
+
+# Set Java command
+RUNNER="${JAVA_HOME}/bin/java"
+
+# Set classpath
+CLASSPATH="${SPARK_HOME}/conf:${SPARK_HOME}/jars/*"
+
+# Execute Java command
+exec "${RUNNER}" \
+    -cp "${CLASSPATH}" \
+    -Xmx1g \
+    -Dlog4j.configuration=file://${SPARK_HOME}/conf/log4j.properties \
+    -Djava.io.tmpdir=/tmp \
+    "$@"

@@ -1,0 +1,32 @@
+[
+    {
+        "title": "Glue",
+        "value": "glue",
+        "provider": "AWS"
+    },
+    {
+        "title": "Azure Synapse",
+        "value": "synapse-serverless",
+        "provider": "AZURE"
+    },
+    {
+        "title": "Azure Fabric Lakehouse",
+        "value": "fabric-lakehouse",
+        "provider": "AZURE"
+    },
+    {
+        "title": "PostgreSQL",
+        "value": "pg",
+        "provider": "ALL"
+    },
+    {
+        "title": "Redshift",
+        "value": "redshift",
+        "provider": "AWS"
+    },
+    {
+        "title": "SQLite",
+        "value": "sqlite3",
+        "provider": "ALL"
+    }
+]

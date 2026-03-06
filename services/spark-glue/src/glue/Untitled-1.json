@@ -1,0 +1,128 @@
+{
+    "batchID": 1759331049793,
+    "s3Path": "s3://kpmg-low-code-data/services/pyspark",
+    "outputPath": "Sai _Test_7_23/1/KYC Flow",
+    "payload": [
+        {
+            "dataframe": "kyc_personal",
+            "nodeId": "dndnode_1",
+            "nodeType": "input-file",
+            "fileSource": "s3",
+            "filePath": "s3://kpmg-low-code/demos/yaml-solution/input-data/personal.parquet",
+            "fileType": "parquet"
+        },
+        {
+            "dataframe": "kyc_income",
+            "nodeId": "dndnode_3",
+            "nodeType": "input-file",
+            "fileSource": "s3",
+            "filePath": "s3://kpmg-low-code/demos/yaml-solution/input-data/income.parquet",
+            "fileType": "parquet"
+        },
+        {
+            "dataframe": "kyc_account_request",
+            "nodeId": "dndnode_5",
+            "nodeType": "input-file",
+            "fileSource": "s3",
+            "filePath": "s3://kpmg-low-code/demos/yaml-solution/input-data/account_request.parquet",
+            "fileType": "parquet"
+        },
+        {
+            "dataframe": "cast_personal",
+            "nodeId": "dndnode_21",
+            "nodeType": "sql-query",
+            "queryText": "SELECT CAST(customer_id AS STRING) AS customer_id, CAST(name AS STRING) AS name, CAST(date_of_birth AS STRING) AS date_of_birth, CAST(address AS STRING) AS address, CAST(id_number AS NUMERIC) AS id_number, CAST(credit_score AS NUMERIC) AS credit_score FROM kyc_personal;"
+        },
+        {
+            "dataframe": "cast_income",
+            "nodeId": "dndnode_22",
+            "nodeType": "sql-query",
+            "queryText": "SELECT CAST(customer_id AS STRING) AS customer_id, CAST(annual_income AS NUMERIC) AS annual_income, CAST(employment_status AS STRING) AS employment_status, CAST(employer AS STRING) AS employer, CAST(years_employed AS NUMERIC) AS years_employed, CAST(industry AS STRING) AS industry, CAST(income_source AS STRING) AS income_source, CAST(employment_verified AS STRING) AS employment_verified FROM kyc_income;"
+        },
+        {
+            "dataframe": "cast_account_request",
+            "nodeId": "dndnode_23",
+            "nodeType": "sql-query",
+            "queryText": "SELECT CAST(customer_id AS STRING) AS customer_id, CAST(requested_account_type AS STRING) AS requested_account_type, CAST(initial_deposit AS NUMERIC) AS initial_deposit, CAST(purpose AS STRING) AS purpose, CAST(expected_monthly_transactions AS NUMERIC) AS expected_monthly_transactions, CAST(expected_monthly_volume AS NUMERIC) AS expected_monthly_volume, CAST(primary_funding_source AS STRING) AS primary_funding_source, CAST(joint_account AS STRING) AS joint_account FROM kyc_account_request;"
+        },
+        {
+            "dataframe": "dq_personal",
+            "nodeId": "dndnode_2",
+            "nodeType": "sql-query",
+            "queryText": "SELECT customer_id, name, date_of_birth, address, id_number, credit_score, CAST(CASE WHEN name = '' THEN 'FAIL' WHEN credit_score < 350 THEN 'FAIL' WHEN credit_score > 850 THEN 'FAIL' WHEN date_of_birth = '' THEN 'FAIL' WHEN address = '' THEN 'FAIL' WHEN id_number = '' THEN 'FAIL' ELSE 'PASS' END AS STRING) AS dq_check, CAST(CASE WHEN name = '' THEN 'Name is required' WHEN credit_score < 350 THEN 'Credit score must be between 350 and 850' WHEN credit_score > 850 THEN 'Credit score must be between 350 and 850' WHEN date_of_birth = '' THEN 'Date of birth is required' WHEN address = '' THEN 'Address is required' WHEN id_number = '' THEN 'ID number is required' ELSE '' END AS STRING) AS dq_check_comment FROM cast_personal;"
+        },
+        {
+            "dataframe": "dq_income",
+            "nodeId": "dndnode_4",
+            "nodeType": "sql-query",
+            "queryText": "SELECT customer_id, annual_income, employment_status, employer, years_employed, industry, income_source, employment_verified, CAST(CASE WHEN annual_income = '' THEN 'FAIL' WHEN annual_income <= 0 THEN 'FAIL' WHEN employment_status NOT IN ('Employed', 'Self-Employed', 'Unemployed') THEN 'FAIL' WHEN employment_status NOT IN ('Employed', 'Self-Employed') AND employer = '' THEN 'FAIL' WHEN employment_status NOT IN ('Employed', 'Self-Employed') AND years_employed = '' THEN 'FAIL' WHEN employment_status NOT IN ('Employed', 'Self-Employed') AND employer < 0 AND years_employed = '' THEN 'FAIL' WHEN industry = '' THEN 'FAIL' WHEN income_source = '' THEN 'FAIL' WHEN employment_verified = '' THEN 'FAIL' ELSE 'PASS' END AS STRING) AS dq_check, CAST(CASE WHEN annual_income = '' THEN 'Income is required' WHEN annual_income <= 0 THEN 'Income must be greater than 0' WHEN employment_status NOT IN ('Employed', 'Self-Employed', 'Unemployed') THEN 'Employment status in invalid' WHEN employment_status NOT IN ('Employed', 'Self-Employed') AND employer = '' THEN 'Employer is required' WHEN employment_status NOT IN ('Employed', 'Self-Employed') AND years_employed = '' THEN 'Years of employment is required' WHEN employment_status NOT IN ('Employed', 'Self-Employed') AND employer < 0 AND years_employed = '' THEN 'Years of employment must be greater than 0' WHEN industry = '' THEN 'Industry is required' WHEN income_source = '' THEN 'Income source is required' WHEN employment_verified = '' THEN 'Employment verification is required' ELSE '' END AS STRING) AS dq_check_comment FROM cast_income;"
+        },
+        {
+            "dataframe": "dq_account_request",
+            "nodeId": "dndnode_6",
+            "nodeType": "sql-query",
+            "queryText": "SELECT customer_id, requested_account_type, initial_deposit, purpose, expected_monthly_transactions, expected_monthly_volume, primary_funding_source, joint_account, CAST(CASE WHEN requested_account_type NOT IN ('basic_checking','basic_savings','premium_checking','investment_account','private_banking') THEN 'FAIL' WHEN initial_deposit = '' THEN 'FAIL' WHEN initial_deposit <= 0 THEN 'FAIL' WHEN purpose IN ('','Unknown') THEN 'FAIL' WHEN expected_monthly_transactions = '' THEN 'FAIL' WHEN expected_monthly_volume = '' THEN 'FAIL' WHEN expected_monthly_volume <= 0 THEN 'FAIL' WHEN primary_funding_source = '' THEN 'FAIL' WHEN joint_account NOT IN ('N','Y') THEN 'FAIL' ELSE 'PASS' END AS STRING) AS dq_check, CAST(CASE WHEN requested_account_type NOT IN ('basic_checking','basic_savings','premium_checking','investment_account','private_banking') THEN 'Account type is invalid' WHEN initial_deposit = '' THEN 'Initial deposit is required' WHEN initial_deposit <= 0 THEN 'Initial deposit is invalid' WHEN purpose IN ('','Unknown') THEN 'Purpose is invalid' WHEN expected_monthly_transactions = '' THEN 'Expected monthly transactions is required' WHEN expected_monthly_volume = '' THEN 'Expected monthly volume is required' WHEN expected_monthly_volume <= 0 THEN 'Expected monthly volume is invalid' WHEN primary_funding_source = '' THEN 'Primary funding source is required' WHEN joint_account NOT IN ('N','Y') THEN 'Joint account is invalid' ELSE '' END AS STRING) AS dq_check_comment FROM cast_account_request;"
+        },
+        {
+            "dataframe": "JOIN_KYC",
+            "nodeId": "dndnode_7",
+            "nodeType": "sql-query",
+            "queryText": "SELECT p.customer_id, p.name, p.date_of_birth, p.address, p.id_number, p.credit_score, i.annual_income, i.employment_status, i.employer, i.years_employed, i.industry, i.income_source, i.employment_verified, a.requested_account_type, a.initial_deposit, a.purpose, a.expected_monthly_transactions, a.expected_monthly_volume, a.primary_funding_source, a.joint_account, CASE WHEN p.dq_check = 'FAIL' OR i.dq_check = 'FAIL' OR a.dq_check = 'FAIL' THEN 'FAIL' ELSE 'PASS' END as dq_check, COALESCE( NULLIF(p.dq_check_comment, ''), NULLIF(i.dq_check_comment, ''), NULLIF(a.dq_check_comment, '') ) as dq_check_comment FROM dq_personal p JOIN dq_income i ON p.customer_id = i.customer_id JOIN dq_account_request a ON p.customer_id = a.customer_id ORDER BY p.customer_id;"
+        },
+        {
+            "dataframe": "check_eligibility",
+            "nodeId": "dndnode_12",
+            "nodeType": "sql-query",
+            "queryText": "SELECT customer_id, name, date_of_birth, address, id_number, credit_score, annual_income, employment_status, employer, years_employed, industry, income_source, employment_verified, requested_account_type, initial_deposit, purpose, expected_monthly_transactions, expected_monthly_volume, primary_funding_source, joint_account, dq_check, dq_check_comment, CAST(CASE WHEN dq_check = 'FAIL' THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'basic_checking' AND credit_score < 500 THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'basic_checking' AND initial_deposit < 500 THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'basic_savings' AND credit_score < 500 THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'basic_savings' AND initial_deposit < 1000 THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'basic_savings' AND annual_income < 20000 THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'premium_checking' AND credit_score < 650 THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'premium_checking' AND initial_deposit < 5000 THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'premium_checking' AND annual_income < 50000 THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'premium_checking' AND employment_status NOT IN ('Employed','Self-Employed') THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'premium_checking' AND years_employed < 2 THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'investment_account' AND credit_score < 700 THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'investment_account' AND initial_deposit < 25000 THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'investment_account' AND annual_income < 100000 THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'investment_account' AND employment_status NOT IN ('Employed','Self-Employed') THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'investment_account' AND years_employed < 3 THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'private_banking' AND credit_score < 750 THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'private_banking' AND initial_deposit < 100000 THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'private_banking' AND annual_income < 250000 THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'private_banking' AND employment_status NOT IN ('Employed','Self-Employed') THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' AND requested_account_type = 'private_banking' AND years_employed < 5 THEN 'INELIGIBLE' WHEN dq_check <> 'FAIL' THEN 'ELIGIBLE' END AS STRING) AS eligibility_status, CAST(CASE WHEN dq_check = 'FAIL' THEN join_kyc.dq_check_comment WHEN dq_check <> 'FAIL' AND requested_account_type = 'basic_checking' AND credit_score < 500 THEN 'Does not meet basic checking credit score requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'basic_checking' AND initial_deposit < 500 THEN 'Does not meet basic checking deposit requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'basic_savings' AND credit_score < 500 THEN 'Does not meet basic savings credit score requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'basic_savings' AND initial_deposit < 1000 THEN 'Does not meet basic savings deposit requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'basic_savings' AND annual_income < 20000 THEN 'Does not meet basic savings income requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'premium_checking' AND credit_score < 650 THEN 'Does not meet premium checking credit score requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'premium_checking' AND initial_deposit < 5000 THEN 'Does not meet premium checking deposit requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'premium_checking' AND annual_income < 50000 THEN 'Does not meet premium checking income requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'premium_checking' AND employment_status NOT IN ('Employed','Self-Employed') THEN 'Does not meet premium checking employment requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'premium_checking' AND years_employed < 2 THEN 'Does not meet premium checking years employed requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'investment_account' AND credit_score < 700 THEN 'Does not meet investment account credit score requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'investment_account' AND initial_deposit < 25000 THEN 'Does not meet investment account deposit requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'investment_account' AND annual_income < 100000 THEN 'Does not meet investment account income requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'investment_account' AND employment_status NOT IN ('Employed','Self-Employed') THEN 'Does not meet investment account employment requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'investment_account' AND years_employed < 3 THEN 'Does not meet investment account years employed requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'private_banking' AND credit_score < 750 THEN 'Does not meet private banking credit score requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'private_banking' AND initial_deposit < 100000 THEN 'Does not meet private banking deposit requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'private_banking' AND annual_income < 250000 THEN 'Does not meet private banking income requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'private_banking' AND employment_status NOT IN ('Employed','Self-Employed') THEN 'Does not meet private banking employment requirement' WHEN dq_check <> 'FAIL' AND requested_account_type = 'private_banking' AND years_employed < 5 THEN 'Does not meet private banking years employed requirement' WHEN dq_check <> 'FAIL' THEN '' END AS STRING) AS eligibility_reason FROM join_kyc;"
+        },
+        {
+            "dataframe": "filter_eligible",
+            "nodeId": "dndnode_14",
+            "nodeType": "sql-query",
+            "queryText": "SELECT * FROM check_eligibility WHERE eligibility_status = 'ELIGIBLE';"
+        },
+        {
+            "dataframe": "filter_ineligible",
+            "nodeId": "dndnode_15",
+            "nodeType": "sql-query",
+            "queryText": "SELECT * FROM check_eligibility WHERE eligibility_status = 'INELIGIBLE';"
+        },
+        {
+            "dataframe": "select_eligible",
+            "nodeId": "dndnode_17",
+            "nodeType": "sql-query",
+            "queryText": "SELECT customer_id AS customer_id, name AS name, date_of_birth AS date_of_birth, address AS address, id_number AS id_number, credit_score AS credit_score, annual_income AS annual_income, employment_status AS employment_status, employer AS employer, years_employed AS years_employed, industry AS industry, income_source AS income_source, employment_verified AS employment_verified, requested_account_type AS requested_account_type, initial_deposit AS initial_deposit, purpose AS purpose, expected_monthly_transactions AS expected_monthly_transactions, expected_monthly_volume AS expected_monthly_volume, primary_funding_source AS primary_funding_source, joint_account AS joint_account FROM filter_eligible;"
+        },
+        {
+            "dataframe": "triage_ineligible",
+            "nodeId": "dndnode_19",
+            "nodeType": "output-file",
+            "srcDataframe": "filter_ineligible",
+            "fileTarget": "s3",
+            "filePath": "s3://kpmg-low-code/demos/yaml-solution/output-data/triage_ineligible.parquet",
+            "fileType": "parquet"
+        },
+        {
+            "dataframe": "final_eligible",
+            "nodeId": "dndnode_18",
+            "nodeType": "output-file",
+            "srcDataframe": "select_eligible",
+            "fileTarget": "s3",
+            "filePath": "s3://kpmg-low-code/demos/yaml-solution/output-data/final_eligible.csv",
+            "fileType": "csv",
+            "partitionKey": "credit_score"
+        },
+        {
+            "dataframe": "purge_filter_ineligible",
+            "nodeId": "dndnode_24",
+            "nodeType": "data-purge",
+            "trgDataframe": "filter_ineligible"
+        },
+        {
+            "dataframe": "purge_select_eligible",
+            "nodeId": "dndnode_25",
+            "nodeType": "data-purge",
+            "trgDataframe": "select_eligible"
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "batchID": "SC-2026-06-17-13-00-00-01",
+    "outputPath": "sai-output-files",
+    "s3Path": "s3://kpmg-low-code/demos/customfunctest",
+    "payload": [
+        {
+            "dataframe": "highriskloans",
+            "nodeType": "function",
+            "functionName": "add_numbers",
+            "srcDataframes": ["d1", "d2"],
+            "trgDataframes": ["d3"]
+        }
+    ]
+}

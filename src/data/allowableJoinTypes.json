@@ -1,0 +1,22 @@
+[
+    {
+        "title": "Inner Join",
+        "value": "inner"
+    },
+    {
+        "title": "Left Join",
+        "value": "left"
+    },
+    {
+        "title": "Right Join",
+        "value": "right"
+    },
+    {
+        "title": "Outer Join",
+        "value": "outer"
+    },
+    {
+        "title": "Cross Join",
+        "value": "cross"
+    }
+]

@@ -1,0 +1,181 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'MCP Service - Standalone ECS Fargate Service with Service Connect'
+
+Parameters:
+  ECRRepositoryName:
+    Type: String
+    Description: 'Name of the ECR repository for the MCP service image'
+    Default: 'mcp-service'
+  ECSClusterArn:
+    Type: String
+    Description: 'ARN of the ECS cluster to deploy into'
+  PublicSubnet1:
+    Type: String
+    Description: 'ID of the first public subnet'
+  PublicSubnet2:
+    Type: String
+    Description: 'ID of the second public subnet'
+  ECSSecurityGroupId:
+    Type: String
+    Description: 'ID of the ECS security group'
+  ECSTaskExecutionRoleArn:
+    Type: String
+    Description: 'ARN of the ECS task execution role'
+  ECSTaskRoleArn:
+    Type: String
+    Description: 'ARN of the ECS task role'
+  ServiceConnectNamespace:
+    Type: String
+    Description: 'Name of the Cloud Map namespace for Service Connect'
+    Default: 'blaze'
+  DesiredCount:
+    Type: Number
+    Description: 'Desired number of MCP service tasks (0 = stopped)'
+    Default: 0
+
+Resources:
+  # ---------- ECR Repository ----------
+  McpECRRepository:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: !Ref ECRRepositoryName
+      ImageScanningConfiguration:
+        ScanOnPush: true
+      EncryptionConfiguration:
+        EncryptionType: AES256
+      LifecyclePolicy:
+        LifecyclePolicyText: |
+          {
+            "rules": [
+              {
+                "rulePriority": 1,
+                "description": "Keep last 10 images",
+                "selection": {
+                  "tagStatus": "any",
+                  "countType": "imageCountMoreThan",
+                  "countNumber": 10
+                },
+                "action": {
+                  "type": "expire"
+                }
+              }
+            ]
+          }
+      Tags:
+        - Key: Name
+          Value: !Ref ECRRepositoryName
+        - Key: Service
+          Value: MCP
+
+  # ---------- Cloud Map Namespace (shared by all services) ----------
+  ServiceConnectNamespaceResource:
+    Type: AWS::ServiceDiscovery::HttpNamespace
+    Properties:
+      Name: !Ref ServiceConnectNamespace
+      Description: 'Service Connect namespace for Blaze platform services'
+
+  # ---------- CloudWatch Log Group ----------
+  McpLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /ecs/mcp-service
+      RetentionInDays: 30
+
+  # ---------- Task Definition ----------
+  McpTaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: mcp-service-task
+      Cpu: '512'
+      Memory: '1024'
+      NetworkMode: awsvpc
+      RequiresCompatibilities:
+        - FARGATE
+      ExecutionRoleArn: !Ref ECSTaskExecutionRoleArn
+      TaskRoleArn: !Ref ECSTaskRoleArn
+      ContainerDefinitions:
+        - Name: mcp-service
+          Image: !Sub '${AWS::AccountId}.dkr.ecr.${AWS::Region}.amazonaws.com/${ECRRepositoryName}:latest'
+          Essential: true
+          PortMappings:
+            - Name: mcp-fetch
+              ContainerPort: 3001
+              Protocol: tcp
+              AppProtocol: http
+            - Name: mcp-edgar
+              ContainerPort: 3002
+              Protocol: tcp
+              AppProtocol: http
+            - Name: mcp-health
+              ContainerPort: 3000
+              Protocol: tcp
+              AppProtocol: http
+          HealthCheck:
+            Command:
+              - CMD-SHELL
+              - curl -f http://localhost:3000/ || exit 1
+            Interval: 30
+            Timeout: 5
+            Retries: 3
+            StartPeriod: 15
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref McpLogGroup
+              awslogs-region: !Ref 'AWS::Region'
+              awslogs-stream-prefix: mcp-service
+
+  # ---------- ECS Service with Service Connect (server mode) ----------
+  McpECSService:
+    Type: AWS::ECS::Service
+    Properties:
+      ServiceName: mcp-service
+      Cluster: !Ref ECSClusterArn
+      TaskDefinition: !Ref McpTaskDefinition
+      DesiredCount: !Ref DesiredCount
+      LaunchType: FARGATE
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: ENABLED
+          Subnets:
+            - !Ref PublicSubnet1
+            - !Ref PublicSubnet2
+          SecurityGroups:
+            - !Ref ECSSecurityGroupId
+      ServiceConnectConfiguration:
+        Enabled: true
+        Namespace: !GetAtt ServiceConnectNamespaceResource.Arn
+        Services:
+          - PortName: mcp-fetch
+            ClientAliases:
+              - DnsName: mcp-service
+                Port: 3001
+          - PortName: mcp-edgar
+            ClientAliases:
+              - DnsName: mcp-service
+                Port: 3002
+
+Outputs:
+  ECRRepositoryName:
+    Description: 'Name of the ECR repository'
+    Value: !Ref McpECRRepository
+    Export:
+      Name: McpECRRepositoryName
+
+  ECRRepositoryUri:
+    Description: 'URI of the ECR repository'
+    Value: !GetAtt McpECRRepository.RepositoryUri
+    Export:
+      Name: McpECRRepositoryUri
+
+  ServiceConnectNamespaceArn:
+    Description: 'ARN of the Service Connect namespace'
+    Value: !GetAtt ServiceConnectNamespaceResource.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-ServiceConnectNamespaceArn'
+
+  ServiceConnectNamespaceName:
+    Description: 'Name of the Service Connect namespace'
+    Value: !Ref ServiceConnectNamespace
+    Export:
+      Name: !Sub '${AWS::StackName}-ServiceConnectNamespaceName'

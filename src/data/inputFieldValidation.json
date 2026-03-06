@@ -1,0 +1,400 @@
+{
+    "projectName": {
+        "regex": "a-zA-Z0-9 _.-",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Enter a project name using alphanumeric characters, spaces, underscores, dots, or hyphens (1-50 characters)."
+    },
+    "projectDescription": {
+        "regex": "a-zA-Z0-9\\s,!?_.-",
+        "minLength": 1,
+        "maxLength": 1000,
+        "casing": "any",
+        "tooltip": "Provide a brief description of the project using letters, digits, spaces, and basic punctuation (1-1000 characters)."
+    },
+    "projectVersion": {
+        "regex": "a-zA-Z0-9 _.-",
+        "minLength": 1,
+        "maxLength": 20,
+        "casing": "any",
+        "tooltip": "Specify the project version using alphanumeric characters, underscores, dots, or hyphens (1-20 characters)."
+    },
+    "dataFlowName": {
+        "regex": "a-zA-Z0-9 _.-",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Enter a data flow name using alphanumeric characters, spaces, underscores, dots, or hyphens (1-50 characters)."
+    },
+    "dataFlowDescription": {
+        "regex": "a-zA-Z0-9\\s,!?_.-",
+        "minLength": 1,
+        "maxLength": 1000,
+        "casing": "any",
+        "tooltip": "Provide a brief description of the data flow using letters, digits, spaces, and basic punctuation (1-1000 characters)."
+    },
+    "nodeId": {
+        "regex": "a-zA-Z0-9 _.-",
+        "minLength": 1,
+        "maxLength": 20,
+        "casing": "any",
+        "tooltip": "Enter a node ID using alphanumeric characters, spaces, underscores, dots, or hyphens (1-20 characters)."
+    },
+    "fileType": {
+        "regex": "a-zA-Z",
+        "minLength": 1,
+        "maxLength": 10,
+        "casing": "lower",
+        "tooltip": "Enter a file type using lowercase letters only (1-10 characters)."
+    },
+    "codeType": {
+        "regex": "a-zA-Z",
+        "minLength": 1,
+        "maxLength": 10,
+        "casing": "lower",
+        "tooltip": "Enter a code type using lowercase letters only (1-10 characters)."
+    },
+    "username": {
+        "regex": "a-zA-Z0-9_.-",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Enter a user name using alphanumeric characters, underscores, dots, or hyphens (1-50 characters)."
+    },
+    "email": {
+        "regex": "a-zA-Z0-9._%+@-",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Enter an email using alphanumeric characters, underscores, dots, or hyphens (1-50 characters)."
+    },
+    "usernameEmail": {
+        "regex": "a-zA-Z0-9_.-",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Enter a user name or an email using alphanumeric characters, underscores, dots, or hyphens (1-50 characters)."
+    },
+    "password": {
+        "regex": "a-zA-Z0-9 _.@$%!*?&-",
+        "minLength": 8,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Password must be at least 8 characters long and include at least one lowercase letter, one uppercase letter, one number, and one special character (@, $, !, %, *, ?, &)."
+    },
+    "oldPassword": {
+        "regex": "a-zA-Z0-9 _.@$%!*?&-",
+        "minLength": 8,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Provide the password you used previously to access your account (8-50 characters)."
+    },
+    "newPassword": {
+        "regex": "a-zA-Z0-9 _.@$%!*?&-",
+        "minLength": 8,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Password must be at least 8 characters long and include at least one lowercase letter, one uppercase letter, one number, and one special character (@, $, !, %, *, ?, &)."
+    },
+    "confirmPassword": {
+        "regex": "a-zA-Z0-9 _.@$%!*?&-",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Re-enter your new password to confirm it matches (1-50 characters)."
+    },
+    "alias": {
+        "regex": "a-zA-Z0-9_",
+        "minLength": 1,
+        "maxLength": 100,
+        "casing": "any",
+        "tooltip": "Enter an alias using alphanumeric characters, underscores, dots, or hyphens (1-50 characters)."
+    },
+    "description": {
+        "regex": "",
+        "minLength": 1,
+        "maxLength": 5000,
+        "casing": "any",
+        "tooltip": "Provide a brief description of the node using letters, digits, spaces, and basic punctuation (1-5000 characters)."
+    },
+    "queryText": {
+        "regex": null,
+        "minLength": 1,
+        "maxLength": null,
+        "casing": "any",
+        "tooltip": "Enter a query using alphanumeric characters, spaces, underscores, and any special character"
+    },
+    "expression": {
+        "regex": "a-zA-Z0-9\\s_\\*+=<>{}\\(\\)\\[\\]:,;&^#'$@!%?.\\-",
+        "minLength": 1,
+        "maxLength": 50000,
+        "casing": "any",
+        "tooltip": "Enter an expression using alphanumeric characters, spaces, underscores, and any special character (1-50000 characters)."
+    },
+    "dataBackbone": {
+        "regex": "a-zA-Z0-9 _.:=${}-",
+        "minLength": 1,
+        "maxLength": 200,
+        "casing": "any",
+        "tooltip": "Enter a data backbone name using alphanumeric characters, spaces, underscores, dots, or hyphens (1-50 characters)."
+    },
+    "name": {
+        "regex": "a-zA-Z0-9 _.:=${}-",
+        "minLength": 1,
+        "maxLength": 200,
+        "casing": "any",
+        "tooltip": "Enter a name using alphanumeric characters, spaces, underscores, dots, or hyphens (1-200 characters)."
+    },
+    "fileName": {
+        "regex": "a-zA-Z0-9 /${}=_.+%-",
+        "minLength": 1,
+        "maxLength": 200,
+        "casing": "any",
+        "tooltip": "Enter a file name using alphanumeric characters, spaces, underscores, dots, plus signs, or hyphens (1-200 characters)."
+    },
+    "fileRowLimit": {
+        "regex": "a-zA-Z0-9_${}",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Enter a row limit as a number (1-6 digits) or environment variable (e.g., ${ROW_LIMIT})."
+    },
+    "srcNumberOfRepartitions": {
+        "regex": "0-9",
+        "minLength": 1,
+        "maxLength": 5,
+        "casing": "any",
+        "tooltip": "Number of partitions for the source data frame."
+    },
+    "s3BucketName": {
+        "regex": {
+            "AWS": "a-z0-9.${}-",
+            "AZURE": "a-z0-9${}-"
+        },
+        "minLength": 3,
+        "maxLength": 63,
+        "casing": "lower",
+        "tooltip": {
+            "AWS": "Enter an S3 bucket name using lowercase letters, numbers, hyphens, dots (3-63 characters). Environment variables like ${BUCKET_NAME} are supported.",
+            "AZURE": "Enter an ADLS container name using lowercase letters, numbers, hyphens only (3-63 characters). No dots allowed. Environment variables like ${CONTAINER_NAME} are supported."
+        }
+    },
+    "s3FilePath": {
+        "regex": "a-zA-Z0-9 /_.+%${}=-",
+        "minLength": 1,
+        "maxLength": 500,
+        "casing": "any",
+        "tooltip": "Enter a file path for S3 or ADLS storage (1-500 characters). Use forward slashes for directory separators. Environment variables like ${PREFIX} are supported."
+    },
+    "targetTable": {
+        "regex": "a-zA-Z0-9_",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Enter a target table name using alphanumeric characters or underscores (1-50 characters)."
+    },
+    "endpoint": {
+        "regex": "a-zA-Z0-9 -_./${}=&%$#@!*?+",
+        "minLength": 1,
+        "maxLength": 500,
+        "casing": "any",
+        "tooltip": "Enter an endpoint (1-500 characters)."
+    },
+    "joinKey": {
+        "regex": "a-zA-Z0-9_ .-",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Enter a join key using alphanumeric characters, spaces, underscores, dots, or hyphens (1-50 characters)."
+    },
+    "connectionName": {
+        "regex": "a-zA-Z0-9 _.-",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Enter a connection name using alphanumeric characters, spaces, underscores, dots, or hyphens (1-50 characters)."
+    },
+    "database": {
+        "regex": "a-zA-Z0-9 _.:=${}-",
+        "minLength": 1,
+        "maxLength": 200,
+        "casing": "any",
+        "tooltip": "Enter a database name using alphanumeric characters, underscores, or hyphens (1-200 characters)."
+    },
+    "table": {
+        "regex": "a-zA-Z0-9 _.:=${},-",
+        "minLength": 1,
+        "maxLength": 200,
+        "casing": "any",
+        "tooltip": "Enter one or more database tables using alphanumeric characters, underscores, or hyphens (1-200 characters). Separate multiple tables with commas."
+    },
+    "host": {
+        "regex": "a-zA-Z0-9_.-",
+        "minLength": 1,
+        "maxLength": 200,
+        "casing": "any",
+        "tooltip": "Enter a host name using alphanumeric characters, underscores, dots, or hyphens (1-200 characters)."
+    },
+    "port": {
+        "regex": "0-9",
+        "minLength": 1,
+        "maxLength": 6,
+        "casing": "any",
+        "tooltip": "Enter a port number (1-6 digits)."
+    },
+    "credentialsName": {
+        "regex": "a-zA-Z0-9 _.-",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Enter a credential name using alphanumeric characters, spaces, underscores, dots, or hyphens (1-50 characters)."
+    },
+    "accessKeyId": {
+        "regex": "a-zA-Z0-9",
+        "minLength": 20,
+        "maxLength": 20,
+        "casing": "upper",
+        "tooltip": "Enter an access key using uppercase alphanumeric characters (20 characters)."
+    },
+    "secretAccessKey": {
+        "regex": "a-zA-Z0-9+/=",
+        "minLength": 40,
+        "maxLength": 40,
+        "casing": "any",
+        "tooltip": "Enter a secret key using alphanumeric characters, '/', '+', '=' (40 characters)."
+    },
+    "user": {
+        "regex": "a-zA-Z0-9_",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Enter a user name using alphanumeric characters or underscores (1-50 characters)."
+    },
+    "roleName": {
+        "regex": "a-zA-Z0-9 _-",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Enter a role name using alphanumeric characters, spaces, underscores, or hyphens (1-50 characters)."
+    },
+    "newAttribute": {
+        "regex": "a-zA-Z0-9 _.-",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Enter an attribute name using alphanumeric characters, spaces, underscores, dots, or hyphens (1-50 characters)."
+    },
+    "jiraIssueId": {
+        "regex": "a-zA-Z0-9 _-",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Enter a jira issue ID using alphanumeric characters, spaces, underscores, or hyphens (1-50 characters)."
+    },
+    "comments": {
+        "regex": "a-zA-Z0-9\\s\\/\"',!?%:_.-",
+        "minLength": 1,
+        "maxLength": 5000,
+        "casing": "any",
+        "tooltip": "Provide a brief comment of the jira issue using letters, digits, spaces, and basic punctuation (1-5000 characters)."
+    },
+    "entity": {
+        "regex": "a-zA-Z0-9 _.-",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Enter an entity name using alphanumeric characters, spaces, underscores, dots, or hyphens (1-50 characters)."
+    },
+    "attribute": {
+        "regex": "a-zA-Z0-9 _.-",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Enter an attribute name using alphanumeric characters, spaces, underscores, dots, or hyphens (1-50 characters)."
+    },
+    "dataLength": {
+        "regex": "0-9",
+        "minLength": 1,
+        "maxLength": 2,
+        "casing": "any",
+        "tooltip": "Enter an data length using numeric characters."
+    },
+    "dataPrecision": {
+        "regex": "0-9",
+        "minLength": 1,
+        "maxLength": 2,
+        "casing": "any",
+        "tooltip": "Enter an data precision using numeric characters."
+    },
+    "functionType": {
+        "regex": "a-zA-Z",
+        "minLength": 1,
+        "maxLength": 20,
+        "casing": "any",
+        "tooltip": "Select a function type using the options below."
+    },
+    "functionName": {
+        "regex": "a-zA-Z0-9_.-",
+        "minLength": 1,
+        "maxLength": 100,
+        "casing": "any",
+        "tooltip": "Enter a function name using alphanumeric characters, underscores, dots, or hyphens (1-100 characters)."
+    },
+    "partitionKey": {
+        "regex": "a-zA-Z0-9\\s,!?_{}.$-",
+        "minLength": 1,
+        "maxLength": 255,
+        "casing": "any",
+        "tooltip": "Enter one or more partition keys seperated by commas using alphanumeric characters, spaces, underscores, dots, plus signs, or hyphens (1-255 characters)."
+    },
+    "primaryPartitionKeys": {
+        "regex": "a-zA-Z0-9\\s,!?_{}.$-",
+        "minLength": 1,
+        "maxLength": 255,
+        "casing": "any",
+        "tooltip": "Enter primary partition keys using alphanumeric characters, spaces, underscores, dots, plus signs, or hyphens (1-255 characters)."
+    },
+    "secondaryPartitionKeys": {
+        "regex": "a-zA-Z0-9\\s,!?_{}.$-",
+        "minLength": 1,
+        "maxLength": 255,
+        "casing": "any",
+        "tooltip": "Enter secondary partition keys using alphanumeric characters, spaces, underscores, dots, plus signs, or hyphens (1-255 characters).Seperate by commas if more than 1 key."
+    },
+    "workgroup": {
+        "regex": "a-zA-Z0-9_-",
+        "minLength": 1,
+        "maxLength": 64,
+        "casing": "any",
+        "tooltip": "Enter an AWS Athena workgroup name using alphanumeric characters, underscores, or hyphens (1-64 characters)."
+    },
+    "crossAccountRoleArn": {
+        "regex": "a-zA-Z0-9:/_-",
+        "minLength": 20,
+        "maxLength": 2048,
+        "casing": "any",
+        "tooltip": "Enter an AWS IAM role ARN for cross-account access. Must be a valid ARN format (20-2048 characters)."
+    },
+    "dataFileLocation": {
+        "regex": "a-zA-Z0-9 /_.+%${}=-",
+        "minLength": 1,
+        "maxLength": 500,
+        "casing": "any",
+        "tooltip": "Enter a file location path or reference for data source (1-500 characters)."
+    },
+    "reportPrompt": {
+        "regex": null,
+        "minLength": 1,
+        "maxLength": 10000,
+        "casing": "any",
+        "tooltip": "Describe the report you want to generate. The AI will use your prompt along with the execution data to create the report (1-10000 characters)."
+    },
+    "reportTemplate": {
+        "regex": "a-zA-Z ",
+        "minLength": 1,
+        "maxLength": 50,
+        "casing": "any",
+        "tooltip": "Select a report template from the available options."
+    }
+}

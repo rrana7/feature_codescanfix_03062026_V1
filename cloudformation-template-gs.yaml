@@ -1,0 +1,577 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'CloudFormation template for GS Blaze Modeling Platform application'
+
+Parameters:
+  McpStackName:
+    Type: String
+    Description: 'Name of the MCP service CloudFormation stack'
+    Default: 'mcp-service-stack'
+  DocDBUsername:
+    Type: String
+    Description: 'Username for DocumentDB'
+    Default: 'gsb_user'
+  DocDBPassword:
+    Type: String
+    NoEcho: true
+    Description: 'Password for DocumentDB'
+    Default: 'hwT3kLxP8QrF9mCN5pGsUyAz'
+  DocDBEncryptionKey:
+    Type: String
+    NoEcho: true
+    Description: 'Encryption key for DocumentDB'
+    Default: '7a6a4017ecda114907a517dba5146ef07e3cafcfb4118510585e31970bb364ba'
+  DefaultUserPassword:
+    Type: String
+    NoEcho: true
+    Description: 'Default password for the application user'
+    Default: 'Qwer1234'
+  EnableGenAI:
+    Type: String
+    NoEcho: true
+    Description: 'Whether or not to enable generative AI features'
+    Default: 'no'
+  ChatModelSecretArn:
+    Type: String
+    Description: 'ARN of the secret containing the chat model configuration'
+    Default: 'arn:aws:secretsmanager:us-east-1:345594590874:secret:gs-blaze-modeling-platform-chat-model-secret-CebZ8B'
+
+Resources:
+  # VPC and Subnets
+  VPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.0.0.0/16
+      EnableDnsHostnames: true
+      EnableDnsSupport: true
+      InstanceTenancy: default
+      Tags:
+        - Key: Name
+          Value: gs-blaze-modeling-platform-vpc
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  PublicSubnet1:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      AvailabilityZone: !Select [0, !GetAZs '']
+      CidrBlock: 10.0.1.0/24
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: Name
+          Value: gs-blaze-modeling-platform-public-subnet-1
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  PublicSubnet2:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref VPC
+      AvailabilityZone: !Select [1, !GetAZs '']
+      CidrBlock: 10.0.2.0/24
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: Name
+          Value: gs-blaze-modeling-platform-public-subnet-2
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - Key: Name
+          Value: gs-blaze-modeling-platform-igw
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  InternetGatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref VPC
+      InternetGatewayId: !Ref InternetGateway
+
+  PublicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref VPC
+      Tags:
+        - Key: Name
+          Value: gs-blaze-modeling-platform-public-rt
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  PublicRoute:
+    Type: AWS::EC2::Route
+    DependsOn: InternetGatewayAttachment
+    Properties:
+      RouteTableId: !Ref PublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+
+  PublicSubnet1RouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PublicSubnet1
+      RouteTableId: !Ref PublicRouteTable
+
+  PublicSubnet2RouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PublicSubnet2
+      RouteTableId: !Ref PublicRouteTable
+
+  S3VPCEndpoint:
+    Type: AWS::EC2::VPCEndpoint
+    Properties:
+      VpcId: !Ref VPC
+      ServiceName: com.amazonaws.us-east-1.s3
+      VpcEndpointType: Gateway
+      RouteTableIds:
+        - !Ref PublicRouteTable
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: '*'
+            Action: '*'
+            Resource: '*'
+
+  # ECS Cluster
+  ECSCluster:
+    Type: AWS::ECS::Cluster
+    Properties:
+      ClusterName: gs-blaze-modeling-platform-cluster
+      Tags:
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  # ECS Task Definition
+  TaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: gs-blaze-modeling-platform-task
+      Cpu: '2048'
+      Memory: '5120'
+      NetworkMode: awsvpc
+      RequiresCompatibilities:
+        - FARGATE
+      ExecutionRoleArn: !Ref ECSTaskExecutionRole
+      TaskRoleArn: !Ref ECSTaskRole
+      Tags:
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+      ContainerDefinitions:
+        - Name: gs-blaze-modeling-platform-container
+          Image: !Sub ${AWS::AccountId}.dkr.ecr.${AWS::Region}.amazonaws.com/kpmg-low-code:latest
+          PortMappings:
+            - ContainerPort: 443
+          Environment:
+            - Name: NODE_ENV
+              Value: dev
+            - Name: REGION
+              Value: us-east-1
+            - Name: APP_PORT
+              Value: '443'
+            - Name: DB_HOST
+              Value: !GetAtt DocumentDBCluster.Endpoint
+            - Name: DB_PORT
+              Value: !GetAtt DocumentDBCluster.Port
+            - Name: DB_CONNECTION_OPTIONS
+              Value: '{"ssl":true,"tlsCAFile":"./global-bundle.pem","authMechanism":"SCRAM-SHA-1","retryWrites":false}'
+            - Name: DB_ADMIN_DATA
+              Value: gsbAdmin
+            - Name: DB_CREDENTIALS_DATA
+              Value: gsbCredentials
+            - Name: DB_PROJECTS_DATA
+              Value: gsbProjects
+            - Name: DB_USER_ROLES_DATA
+              Value: gsbRoles
+            - Name: DEFAULT_USER_PASSWORD
+              Value: !Ref DefaultUserPassword
+            - Name: FILESTORE_LOCATION
+              Value: S3
+            - Name: S3_FILESTORE_BUCKET_NAME
+              Value: gs-blaze-modeling-platform-data
+            - Name: S3_FILESTORE_PREFIX
+              Value: filestore
+            - Name: SQLITE_DB_LOCATION
+              Value: S3
+            - Name: S3_SQLITE_DB_BUCKET_NAME
+              Value: gs-blaze-modeling-platform-data
+            - Name: S3_SQLITE_DB_PREFIX
+              Value: databases
+            - Name: SQL_EXECUTION_ENGINE
+              Value: sqlite
+            - Name: ENABLE_GEN_AI
+              Value: !Ref EnableGenAI
+            - Name: MCP_SERVICE_HOST
+              Value: mcp-service
+          Secrets:
+            - Name: DB_SECRET
+              ValueFrom: !Sub ${DocDBSecret}
+            - Name: GEN_AI_CHAT_MODEL_SECRET
+              ValueFrom: !Ref ChatModelSecretArn
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref LogGroup
+              awslogs-region: !Ref AWS::Region
+              awslogs-stream-prefix: gs-blaze-modeling-platform
+  # ECS Service
+  ECSService:
+    Type: AWS::ECS::Service
+    DependsOn: LoadBalancerListener
+    Properties:
+      ServiceName: gs-blaze-modeling-platform-service
+      Cluster: !Ref ECSCluster
+      TaskDefinition: !Ref TaskDefinition
+      DesiredCount: 0
+      LaunchType: FARGATE
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: ENABLED
+          Subnets:
+            - !Ref PublicSubnet1
+            - !Ref PublicSubnet2
+          SecurityGroups:
+            - !Ref ECSSecurityGroup
+      LoadBalancers:
+        - ContainerName: gs-blaze-modeling-platform-container
+          ContainerPort: 443
+          TargetGroupArn: !Ref TargetGroup
+      ServiceConnectConfiguration:
+        Enabled: true
+        Namespace:
+          Fn::ImportValue: !Sub '${McpStackName}-ServiceConnectNamespaceArn'
+      Tags:
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  # Application Load Balancer
+  LoadBalancer:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Name: gs-blaze-modeling-platform-lb
+      Scheme: internet-facing
+      Subnets:
+        - !Ref PublicSubnet1
+        - !Ref PublicSubnet2
+      SecurityGroups:
+        - !Ref LoadBalancerSecurityGroup
+      Tags:
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  LoadBalancerListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref LoadBalancer
+      Port: 80
+      Protocol: HTTP
+      DefaultActions:
+        - Type: forward
+          TargetGroupArn: !Ref TargetGroup
+
+  TargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      Name: gs-blaze-modeling-platform-tg
+      Port: 443
+      Protocol: HTTP
+      TargetType: ip
+      VpcId: !Ref VPC
+      HealthCheckPath: /health
+      HealthCheckIntervalSeconds: 30
+      HealthCheckTimeoutSeconds: 5
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 2
+      TargetGroupAttributes:
+        - Key: stickiness.enabled
+          Value: 'true'
+        - Key: stickiness.type
+          Value: lb_cookie
+        - Key: stickiness.lb_cookie.duration_seconds
+          Value: '86400'
+      Tags:
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  # DocumentDB Cluster
+  DocumentDBSubnetGroup:
+    Type: AWS::DocDB::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Subnet group for DocumentDB
+      SubnetIds:
+        - !Ref PublicSubnet1
+        - !Ref PublicSubnet2
+      Tags:
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  DocumentDBCluster:
+    Type: AWS::DocDB::DBCluster
+    Properties:
+      DBClusterIdentifier: gs-blaze-modeling-platform-cluster
+      MasterUsername: !Ref DocDBUsername
+      MasterUserPassword: !Ref DocDBPassword
+      DBSubnetGroupName: !Ref DocumentDBSubnetGroup
+      VpcSecurityGroupIds:
+        - !Ref DocumentDBSecurityGroup
+      Tags:
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  DocumentDBInstance:
+    Type: AWS::DocDB::DBInstance
+    Properties:
+      DBClusterIdentifier: !Ref DocumentDBCluster
+      DBInstanceClass: db.r6g.large
+      Tags:
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  # Secrets Manager Secret
+  DocDBSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: gs-blaze-modeling-platform-docdb-secret
+      SecretString: !Sub '{"username":"${DocDBUsername}","password":"${DocDBPassword}","encryptionKey":"${DocDBEncryptionKey}","host":"${DocumentDBCluster.Endpoint}","port":"${DocumentDBCluster.Port}"}'
+      Tags:
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  # IAM Roles
+  ECSTaskExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: gs-blaze-modeling-platform-task-execution-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy
+        - arn:aws:iam::aws:policy/SecretsManagerReadWrite
+      Tags:
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  ECSTaskRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: gs-blaze-modeling-platform-task-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonDocDBFullAccess
+        - arn:aws:iam::aws:policy/AmazonS3FullAccess
+      Tags:
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  # Security Groups
+  LoadBalancerSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: gs-blaze-modeling-platform-lb-sg
+      GroupDescription: 'Security group for load balancer'
+      VpcId: !Ref VPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+      Tags:
+        - Key: Name
+          Value: gs-blaze-modeling-platform-lb-sg
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  ECSSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: gs-blaze-modeling-platform-ecs-sg
+      GroupDescription: 'Security group for ECS tasks'
+      VpcId: !Ref VPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          SourceSecurityGroupId: !Ref LoadBalancerSecurityGroup
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 0
+          ToPort: 65535
+          CidrIp: 0.0.0.0/0
+      Tags:
+        - Key: Name
+          Value: gs-blaze-modeling-platform-ecs-sg
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  # Allow task-to-task communication on MCP ports (Service Connect)
+  ECSSecurityGroupSelfIngress:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !Ref ECSSecurityGroup
+      IpProtocol: tcp
+      FromPort: 3001
+      ToPort: 3002
+      SourceSecurityGroupId: !Ref ECSSecurityGroup
+
+  DocumentDBSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: gs-blaze-modeling-platform-docdb-sg
+      GroupDescription: 'Security group for DocumentDB'
+      VpcId: !Ref VPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 27017
+          ToPort: 27017
+          SourceSecurityGroupId: !Ref ECSSecurityGroup
+      Tags:
+        - Key: Name
+          Value: gs-blaze-modeling-platform-docdb-sg
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+  # Other Resources
+  LogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /ecs/gs-blaze-modeling-platform
+      RetentionInDays: 30
+      Tags:
+        - Key: Project
+          Value: GS Blaze Modeling Platform
+        - Key: Environment
+          Value: Sandbox
+        - Key: Organization
+          Value: Goldman Sachs
+
+Outputs:
+  LoadBalancerDNS:
+    Description: 'DNS name of the load balancer'
+    Value: !GetAtt LoadBalancer.DNSName
+
+  ECSClusterArn:
+    Description: 'ARN of the ECS cluster'
+    Value: !GetAtt ECSCluster.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-ECSClusterArn'
+
+  PublicSubnet1:
+    Description: 'Public Subnet 1 ID'
+    Value: !Ref PublicSubnet1
+    Export:
+      Name: !Sub '${AWS::StackName}-PublicSubnet1'
+
+  PublicSubnet2:
+    Description: 'Public Subnet 2 ID'
+    Value: !Ref PublicSubnet2
+    Export:
+      Name: !Sub '${AWS::StackName}-PublicSubnet2'
+
+  ECSSecurityGroupId:
+    Description: 'ECS Security Group ID'
+    Value: !Ref ECSSecurityGroup
+    Export:
+      Name: !Sub '${AWS::StackName}-ECSSecurityGroupId'
+
+  ECSTaskExecutionRoleArn:
+    Description: 'ECS Task Execution Role ARN'
+    Value: !GetAtt ECSTaskExecutionRole.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-ECSTaskExecutionRoleArn'
+
+  ECSTaskRoleArn:
+    Description: 'ECS Task Role ARN'
+    Value: !GetAtt ECSTaskRole.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-ECSTaskRoleArn'

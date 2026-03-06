@@ -1,0 +1,3 @@
+{
+    "python": "from pyspark.sql import SparkSession\nfrom pyspark.sql.functions import *\n\ndef FUNCTION_NAME(spark, **dataframes):\n    \"\"\"\n    Generic data processing function template\n\n    Args:\n    spark: SparkSession\n    **dataframes: Dictionary of input dataframes where keys are the dataframe names\n\n    Returns:\n    DataFrame: Processed DataFrame\n    \"\"\"\n    # Validate input dataframes\n    if (not dataframes) or (len(dataframes) > 1):\n        raise ValueError(\"One dataframe must be provided\")\n\n    # Get the input dataframe\n    df = list(dataframes.values())[0]\n    \n    # Your transformation logic here\n    \n    return df"
+}

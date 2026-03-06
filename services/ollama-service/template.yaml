@@ -1,0 +1,498 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: 'CloudFormation template for Ollama LLM Service on ECS Fargate'
+
+Parameters:
+  VpcId:
+    Type: String
+    Description: 'VPC ID for the Ollama service'
+    Default: 'vpc-051ce14b1a14f9cd3'
+  
+  PublicSubnet1:
+    Type: String
+    Description: 'First public subnet ID'
+    Default: 'subnet-0217df072597f4177'
+  
+  PublicSubnet2:
+    Type: String
+    Description: 'Second public subnet ID'
+    Default: 'subnet-0f624530ae5873771'
+  
+  ECSClusterName:
+    Type: String
+    Description: 'Name of the ECS cluster to create'
+    Default: 'ollama-ecs-cluster'
+  
+  ECRRepositoryName:
+    Type: String
+    Description: 'Name of the ECR repository to create'
+    Default: 'ollama-service'
+  
+  InstanceType:
+    Type: String
+    Description: 'EC2 instance type for GPU workloads'
+    Default: 'g4dn.xlarge'
+  
+  KeyPairName:
+    Type: String
+    Description: 'EC2 Key Pair for SSH access (optional)'
+    Default: ''
+  
+  DesiredCount:
+    Type: Number
+    Description: 'Desired number of Ollama service tasks'
+    Default: 0
+    MinValue: 0
+    MaxValue: 10
+
+Resources:
+  # ECR Repository
+  OllamaECRRepository:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: !Ref ECRRepositoryName
+      ImageScanningConfiguration:
+        ScanOnPush: true
+      EncryptionConfiguration:
+        EncryptionType: AES256
+      LifecyclePolicy:
+        LifecyclePolicyText: |
+          {
+            "rules": [
+              {
+                "rulePriority": 1,
+                "description": "Keep last 10 images",
+                "selection": {
+                  "tagStatus": "any",
+                  "countType": "imageCountMoreThan",
+                  "countNumber": 10
+                },
+                "action": {
+                  "type": "expire"
+                }
+              }
+            ]
+          }
+      Tags:
+        - Key: Name
+          Value: !Ref ECRRepositoryName
+        - Key: Service
+          Value: Ollama
+
+  # ECS Cluster
+  OllamaECSCluster:
+    Type: AWS::ECS::Cluster
+    Properties:
+      ClusterName: !Ref ECSClusterName
+      Tags:
+        - Key: Name
+          Value: !Ref ECSClusterName
+        - Key: Service
+          Value: Ollama
+
+  # CloudWatch Logs Group
+  OllamaLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /ecs/ollama-service
+      RetentionInDays: 7
+
+  # Security Group for Ollama Service
+  OllamaSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: 'Security group for Ollama ECS service'
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 11434
+          ToPort: 11434
+          CidrIp: 10.0.0.0/16
+          Description: 'Allow Ollama API access from VPC'
+      SecurityGroupEgress:
+        - IpProtocol: -1
+          CidrIp: 0.0.0.0/0
+          Description: 'Allow all outbound traffic'
+      Tags:
+        - Key: Name
+          Value: ollama-service-sg
+
+  # Application Load Balancer Security Group
+  OllamaALBSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: 'Security group for Ollama ALB'
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+          Description: 'Allow HTTP from anywhere'
+      SecurityGroupEgress:
+        - IpProtocol: -1
+          CidrIp: 0.0.0.0/0
+          Description: 'Allow all outbound traffic'
+      Tags:
+        - Key: Name
+          Value: ollama-alb-sg
+
+  # Allow ALB to communicate with ECS tasks
+  OllamaSecurityGroupIngress:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !Ref OllamaSecurityGroup
+      IpProtocol: tcp
+      FromPort: 11434
+      ToPort: 11434
+      SourceSecurityGroupId: !Ref OllamaALBSecurityGroup
+      Description: 'Allow traffic from ALB'
+
+  # Application Load Balancer
+  OllamaLoadBalancer:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Name: ollama-service-alb
+      Scheme: internet-facing
+      Type: application
+      Subnets:
+        - !Ref PublicSubnet1
+        - !Ref PublicSubnet2
+      SecurityGroups:
+        - !Ref OllamaALBSecurityGroup
+      Tags:
+        - Key: Name
+          Value: ollama-service-alb
+
+  # Target Group
+  OllamaTargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      Name: ollama-service-tg
+      Port: 11434
+      Protocol: HTTP
+      TargetType: instance
+      VpcId: !Ref VpcId
+      HealthCheckEnabled: true
+      HealthCheckPath: /
+      HealthCheckIntervalSeconds: 30
+      HealthCheckTimeoutSeconds: 5
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 10
+      TargetGroupAttributes:
+        - Key: deregistration_delay.timeout_seconds
+          Value: '30'
+      Tags:
+        - Key: Name
+          Value: ollama-service-tg
+
+  # ALB Listener
+  OllamaALBListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref OllamaLoadBalancer
+      Port: 80
+      Protocol: HTTP
+      DefaultActions:
+        - Type: forward
+          TargetGroupArn: !Ref OllamaTargetGroup
+
+  # IAM Role for ECS Task Execution
+  OllamaTaskExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: ollama-task-execution-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy
+      Policies:
+        - PolicyName: OllamaECRAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - ecr:GetAuthorizationToken
+                  - ecr:BatchCheckLayerAvailability
+                  - ecr:GetDownloadUrlForLayer
+                  - ecr:BatchGetImage
+                Resource: '*'
+
+  # IAM Role for ECS Task
+  OllamaTaskRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: ollama-task-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: OllamaCloudWatchLogs
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !GetAtt OllamaLogGroup.Arn
+
+  # IAM Role for EC2 Instances
+  OllamaEC2Role:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: ollama-ec2-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AmazonEC2ContainerServiceforEC2Role
+        - arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy
+
+  # Instance Profile for EC2
+  OllamaInstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      InstanceProfileName: ollama-instance-profile
+      Roles:
+        - !Ref OllamaEC2Role
+
+  # Launch Template for GPU Instances
+  OllamaLaunchTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateName: ollama-gpu-template
+      LaunchTemplateData:
+        ImageId: !Sub '{{resolve:ssm:/aws/service/ecs/optimized-ami/amazon-linux-2/gpu/recommended/image_id}}'
+        InstanceType: !Ref InstanceType
+        IamInstanceProfile:
+          Arn: !GetAtt OllamaInstanceProfile.Arn
+        SecurityGroupIds:
+          - !Ref OllamaSecurityGroup
+        KeyName: !If [HasKeyPair, !Ref KeyPairName, !Ref 'AWS::NoValue']
+        BlockDeviceMappings:
+          - DeviceName: /dev/xvda
+            Ebs:
+              VolumeSize: 100
+              VolumeType: gp3
+              DeleteOnTermination: true
+        UserData:
+          Fn::Base64: !Sub |
+            #!/bin/bash
+            echo ECS_CLUSTER=${ECSClusterName} >> /etc/ecs/ecs.config
+            echo ECS_ENABLE_GPU_SUPPORT=true >> /etc/ecs/ecs.config
+        TagSpecifications:
+          - ResourceType: instance
+            Tags:
+              - Key: Name
+                Value: ollama-gpu-instance
+
+  # Auto Scaling Group
+  OllamaAutoScalingGroup:
+    Type: AWS::AutoScaling::AutoScalingGroup
+    DependsOn: OllamaECSCluster
+    Properties:
+      AutoScalingGroupName: ollama-asg
+      MinSize: 0
+      MaxSize: 2
+      DesiredCapacity: 1
+      VPCZoneIdentifier:
+        - !Ref PublicSubnet1
+        - !Ref PublicSubnet2
+      LaunchTemplate:
+        LaunchTemplateId: !Ref OllamaLaunchTemplate
+        Version: !GetAtt OllamaLaunchTemplate.LatestVersionNumber
+      Tags:
+        - Key: Name
+          Value: ollama-gpu-asg
+          PropagateAtLaunch: true
+
+  # ECS Capacity Provider
+  OllamaCapacityProvider:
+    Type: AWS::ECS::CapacityProvider
+    Properties:
+      Name: ollama-gpu-capacity-provider
+      AutoScalingGroupProvider:
+        AutoScalingGroupArn: !Ref OllamaAutoScalingGroup
+        ManagedScaling:
+          Status: ENABLED
+          TargetCapacity: 100
+          MinimumScalingStepSize: 1
+          MaximumScalingStepSize: 1
+        ManagedTerminationProtection: DISABLED
+
+  # Attach Capacity Provider to Cluster
+  OllamaClusterCapacityProviderAssociation:
+    Type: AWS::ECS::ClusterCapacityProviderAssociations
+    Properties:
+      Cluster: !Ref OllamaECSCluster
+      CapacityProviders:
+        - !Ref OllamaCapacityProvider
+      DefaultCapacityProviderStrategy:
+        - CapacityProvider: !Ref OllamaCapacityProvider
+          Weight: 1
+          Base: 1
+
+  # ECS Task Definition
+  OllamaTaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: ollama-service-task
+      NetworkMode: bridge
+      RequiresCompatibilities:
+        - EC2
+      ExecutionRoleArn: !GetAtt OllamaTaskExecutionRole.Arn
+      TaskRoleArn: !GetAtt OllamaTaskRole.Arn
+      ContainerDefinitions:
+        - Name: ollama-container
+          Image: !Sub '${AWS::AccountId}.dkr.ecr.${AWS::Region}.amazonaws.com/${ECRRepositoryName}:latest'
+          Memory: 14336
+          PortMappings:
+            - ContainerPort: 11434
+              HostPort: 11434
+              Protocol: tcp
+          Environment:
+            - Name: OLLAMA_HOST
+              Value: '0.0.0.0:11434'
+            - Name: OLLAMA_ORIGINS
+              Value: '*'
+          ResourceRequirements:
+            - Type: GPU
+              Value: '1'
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref OllamaLogGroup
+              awslogs-region: !Ref AWS::Region
+              awslogs-stream-prefix: ollama
+
+  # ECS Service
+  OllamaService:
+    Type: AWS::ECS::Service
+    DependsOn: 
+      - OllamaALBListener
+      - OllamaClusterCapacityProviderAssociation
+    Properties:
+      ServiceName: ollama-service
+      Cluster: !Ref OllamaECSCluster
+      TaskDefinition: !Ref OllamaTaskDefinition
+      DesiredCount: !Ref DesiredCount
+      LoadBalancers:
+        - ContainerName: ollama-container
+          ContainerPort: 11434
+          TargetGroupArn: !Ref OllamaTargetGroup
+      HealthCheckGracePeriodSeconds: 0
+      DeploymentConfiguration:
+        MaximumPercent: 200
+        MinimumHealthyPercent: 100
+      PlacementStrategies:
+        - Type: spread
+          Field: instanceId
+      Tags:
+        - Key: Name
+          Value: ollama-service
+
+  # Auto Scaling Target (Task-level)
+  OllamaTaskAutoScalingTarget:
+    Type: AWS::ApplicationAutoScaling::ScalableTarget
+    Properties:
+      MaxCapacity: 2
+      MinCapacity: 0
+      ResourceId: !Sub service/${OllamaECSCluster}/${OllamaService.Name}
+      RoleARN: !Sub arn:aws:iam::${AWS::AccountId}:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService
+      ScalableDimension: ecs:service:DesiredCount
+      ServiceNamespace: ecs
+
+  # CPU-based Auto Scaling Policy
+  OllamaCPUScalingPolicy:
+    Type: AWS::ApplicationAutoScaling::ScalingPolicy
+    Properties:
+      PolicyName: ollama-cpu-scaling-policy
+      PolicyType: TargetTrackingScaling
+      ScalingTargetId: !Ref OllamaTaskAutoScalingTarget
+      TargetTrackingScalingPolicyConfiguration:
+        TargetValue: 70.0
+        PredefinedMetricSpecification:
+          PredefinedMetricType: ECSServiceAverageCPUUtilization
+        ScaleInCooldown: 300
+        ScaleOutCooldown: 60
+
+  # Memory-based Auto Scaling Policy
+  OllamaMemoryScalingPolicy:
+    Type: AWS::ApplicationAutoScaling::ScalingPolicy
+    Properties:
+      PolicyName: ollama-memory-scaling-policy
+      PolicyType: TargetTrackingScaling
+      ScalingTargetId: !Ref OllamaTaskAutoScalingTarget
+      TargetTrackingScalingPolicyConfiguration:
+        TargetValue: 80.0
+        PredefinedMetricSpecification:
+          PredefinedMetricType: ECSServiceAverageMemoryUtilization
+        ScaleInCooldown: 300
+        ScaleOutCooldown: 60
+
+Conditions:
+  HasKeyPair: !Not [!Equals [!Ref KeyPairName, '']]
+
+Outputs:
+  ECRRepositoryName:
+    Description: 'Name of the ECR repository'
+    Value: !Ref OllamaECRRepository
+    Export:
+      Name: OllamaECRRepositoryName
+  
+  ECRRepositoryUri:
+    Description: 'URI of the ECR repository'
+    Value: !GetAtt OllamaECRRepository.RepositoryUri
+    Export:
+      Name: OllamaECRRepositoryUri
+  
+  ECSClusterName:
+    Description: 'Name of the ECS cluster'
+    Value: !Ref OllamaECSCluster
+    Export:
+      Name: OllamaECSClusterName
+  
+  ECSClusterArn:
+    Description: 'ARN of the ECS cluster'
+    Value: !GetAtt OllamaECSCluster.Arn
+    Export:
+      Name: OllamaECSClusterArn
+  
+  OllamaServiceURL:
+    Description: 'Internal URL for Ollama service'
+    Value: !Sub 'http://${OllamaLoadBalancer.DNSName}'
+    Export:
+      Name: OllamaServiceURL
+  
+  OllamaServiceEndpoint:
+    Description: 'Ollama API endpoint (use this for AI_LLM_MODEL_PROVIDER_BASE_URL)'
+    Value: !Sub 'http://${OllamaLoadBalancer.DNSName}:80'
+    Export:
+      Name: OllamaServiceEndpoint
+  
+  LoadBalancerDNS:
+    Description: 'ALB DNS name'
+    Value: !GetAtt OllamaLoadBalancer.DNSName
+    Export:
+      Name: OllamaLoadBalancerDNS
+  
+  SecurityGroupId:
+    Description: 'Security group ID for Ollama service'
+    Value: !Ref OllamaSecurityGroup
+    Export:
+      Name: OllamaSecurityGroupId
